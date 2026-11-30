@@ -9,8 +9,8 @@ const EVENT_CONFIG = {
   "subtitle": "A Conversation with Colley Hwang",
   "series": "Seattle Technology & Industry Forum 2026",
   "date": "2026-12-12",
-  "time": "10:00",
-  "endTime": "12:00",
+  "time": "10:30",
+  "endTime": "12:30",
   "timezone": "America/Los_Angeles",
   "region": "Greater Seattle Area, Washington, USA",
   "venueName": null,
@@ -144,32 +144,32 @@ const ORGANIZATIONS = [
 const AGENDA = [
   {
     "title": "Opening and Guest Introductions",
-    "startTime": "10:00",
-    "endTime": "10:05",
+    "startTime": "10:30",
+    "endTime": "10:35",
     "duration": 5
   },
   {
     "title": "Keynote by Colley Hwang",
-    "startTime": "10:05",
-    "endTime": "10:55",
+    "startTime": "10:35",
+    "endTime": "11:25",
     "duration": 50
   },
   {
     "title": "Moderated Q&A / Fireside Chat",
-    "startTime": "10:55",
-    "endTime": "11:15",
+    "startTime": "11:25",
+    "endTime": "11:45",
     "duration": 20
   },
   {
     "title": "Networking & Direct Interaction",
-    "startTime": "11:15",
-    "endTime": "11:55",
+    "startTime": "11:45",
+    "endTime": "12:25",
     "duration": 40
   },
   {
     "title": "Closing Remarks and Time Buffer",
-    "startTime": "11:55",
-    "endTime": "12:00",
+    "startTime": "12:25",
+    "endTime": "12:30",
     "duration": 5
   }
 ];
