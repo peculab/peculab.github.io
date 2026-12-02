@@ -103,6 +103,8 @@ I wanted his uneven lines, irregular crayon coloring, and his own choices of pro
 
 AI-generated storyboards and animations contain material added by the tool. Those additions are not details Stanley originally drew and are excluded from the cognitive observations above.
 
+![Stanley's Imaginary World: Axolotl Animation](/assets/stanley-axolotl-animation.gif)
+
 ## What I want to preserve is how he understands the world at six
 
 Of course, one drawing is not a formal cognitive assessment. I am not trying to prove how exceptional my child is. Rather than asking whether he is ahead of other children his age, I am curious about how he thinks, how his drawings will change, and how he will explain his work in the future.
