@@ -143,6 +143,12 @@ const ORGANIZATIONS = [
 
 const AGENDA = [
   {
+    "title": "Doors Open, Check-In & Informal Networking",
+    "startTime": "10:00",
+    "endTime": "10:30",
+    "duration": 30
+  },
+  {
     "title": "Opening and Guest Introductions",
     "startTime": "10:30",
     "endTime": "10:35",
