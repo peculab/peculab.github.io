@@ -1,0 +1,60 @@
+.mentor-spotlight .spotlight-profile {
+  scroll-margin-top: 1.5rem;
+  padding: clamp(1.125rem, 4vw, 2.5rem);
+  background: #f2f6f0;
+  border: 1px solid #d4dfd0;
+  border-top: 3px solid #638a70;
+  border-radius: 12px;
+}
+.spotlight-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.spotlight-heading .spotlight-portrait {
+  width: clamp(3rem, 11vw, 6.5rem);
+  aspect-ratio: 1;
+  border-radius: 8px;
+  height: auto;
+  object-fit: cover;
+}
+.spotlight-role {
+  margin: 0;
+  color: #365f47;
+  font-weight: 750;
+}
+.bridge-clean .spotlight-heading h3 {
+  margin: .15rem 0;
+  font-size: clamp(1.65rem, 4vw, 2.75rem);
+  line-height: 1.15;
+}
+.spotlight-heading p { margin: 0 0 .35rem; }
+.spotlight-heading a { display: inline-block; margin: .25rem 1rem .25rem 0; }
+.spotlight-achievements { padding-inline-start: 1.2rem; }
+.spotlight-achievements li + li { margin-top: .45rem; }
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.spotlight-grid section {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: #fff;
+  border: 1px solid #d4dfd0;
+  border-radius: 8px;
+}
+.spotlight-grid h4 { margin: .25rem 0 .75rem; font-size: 1.25rem; line-height: 1.25; }
+.spotlight-grid ul { padding-inline-start: 1.2rem; }
+.spotlight-grid li + li { margin-top: .5rem; }
+.spotlight-grid .clean-actions { gap: 1rem; }
+.spotlight-vision, .spotlight-welcome { max-width: 76ch; margin-top: 1.75rem; }
+.spotlight-welcome blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid #638a70;
+}
+@media (max-width: 680px) {
+  .spotlight-grid { grid-template-columns: 1fr; }
+}

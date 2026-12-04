@@ -17,3 +17,18 @@ function revealProfile() {
 }
 revealProfile();
 window.addEventListener('hashchange', revealProfile);
+
+
+// Settle direct spotlight links after the event page's images and fonts lay out.
+if (/taiwan-seattle-bridge\.html$/.test(location.pathname)) {
+  const initialHash = location.hash;
+  const profile = document.getElementById(initialHash.slice(1));
+  if (profile?.classList.contains('spotlight-profile')) {
+    window.addEventListener('load', async () => {
+      await document.fonts.ready;
+      if (location.hash === initialHash) {
+        profile.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    }, { once: true });
+  }
+}
