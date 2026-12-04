@@ -12,18 +12,12 @@
   align-items: start;
   gap: 1rem;
 }
-.spotlight-initials, .spotlight-avatar {
-  display: grid;
-  place-items: center;
-  background: #e3eddf;
-  color: #28523a;
-  font-weight: 800;
-}
-.spotlight-heading .spotlight-initials {
+.spotlight-heading .spotlight-portrait {
   width: clamp(3rem, 11vw, 6.5rem);
   aspect-ratio: 1;
   border-radius: 8px;
-  font-size: clamp(1.1rem, 3vw, 2rem);
+  height: auto;
+  object-fit: cover;
 }
 .spotlight-role {
   margin: 0;
@@ -61,8 +55,6 @@
   padding-inline-start: 1rem;
   border-inline-start: 3px solid #638a70;
 }
-.bridge-clean .person-card .spotlight-initials { display: grid; font-size: 1.35rem; }
-.spotlight-avatar { font-size: .7rem; }
 @media (max-width: 680px) {
   .spotlight-grid { grid-template-columns: 1fr; }
 }
