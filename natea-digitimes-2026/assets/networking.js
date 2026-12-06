@@ -192,6 +192,7 @@ function filterDirectory(field, selection) {
 
 function renderInsights() {
   const metrics = [
+    ["Roster records in insights", data.statistics.roster_records ?? "Unavailable"],
     ["Confirmed registrations", data.statistics.confirmed_registrations ?? "Unavailable"],
     ["Published profiles", allProfiles.length],
     ["Organizations on published cards", new Set(allProfiles.flatMap(profile => values(profile, "organization"))).size],
@@ -212,7 +213,7 @@ function renderInsights() {
       const labelText = `${label} (${count})`;
       row.append(element("span", labelText));
       const meter = element("meter");
-      meter.max = data.statistics.confirmed_registrations ?? Math.max(...rows.map(group => group.count));
+      meter.max = data.statistics.roster_records ?? Math.max(...rows.map(group => group.count));
       meter.value = count;
       meter.setAttribute("aria-label", labelText);
       row.append(meter);

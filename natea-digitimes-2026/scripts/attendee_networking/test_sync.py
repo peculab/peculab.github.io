@@ -105,14 +105,22 @@ class NetworkingDataTests(unittest.TestCase):
         self.assertNotIn("linkedin_url", public)
         self.assertNotIn("organization", public)
 
-    def test_community_insights_suppress_small_groups_and_pending_registrations(self):
+    def test_community_insights_include_pending_and_suppress_small_groups(self):
         results = sync.community_insights([
             *[{"registration_status":"confirmed", "professional_title":"Software Engineer"} for _ in range(5)],
             *[{"registration_status":"confirmed", "professional_title":"Investment Analyst"} for _ in range(4)],
             {"registration_status":"pending", "professional_title":"Investment Analyst"},
+            {"registration_status":"pending", "professional_title":"Government staff"},
+            *[{"registration_status":"featured_only", "professional_title":"Government staff"} for _ in range(5)],
         ])
-        self.assertEqual(results["industry"], [{"label":"Technology and engineering", "count":5}])
-        self.assertEqual(results["background"], [{"label":"Engineering, technology and research", "count":5}])
+        self.assertEqual(results["industry"], [
+            {"label":"Business and professional services", "count":5},
+            {"label":"Technology and engineering", "count":5},
+        ])
+        self.assertEqual(results["background"], [
+            {"label":"Business, operations and community", "count":5},
+            {"label":"Engineering, technology and research", "count":5},
+        ])
 
     def test_disallowed_profile_values(self):
         for fields in [

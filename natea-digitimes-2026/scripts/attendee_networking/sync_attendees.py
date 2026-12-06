@@ -312,12 +312,16 @@ def build_public(config, people, featured, summary):
             profile["linkedin_url"] = linkedin_url
         attendees.append(project(profile, person_id, False, row["attending_in_person"] is True, config))
     confirmed = summary["confirmed_registrations"]
+    roster = organizer_directory(people, [])
     return {
         "event_id": config["event_id"], "event_label": config["event_label"],
         "taxonomy": config["taxonomy"], "featured": approved_featured,
         "attendees": sorted(attendees, key=lambda profile: profile["display_name"].casefold()),
-        "statistics": {"confirmed_registrations": confirmed if confirmed >= 5 or confirmed == 0 else None},
-        "community_insights": community_insights(organizer_directory(people, [])),
+        "statistics": {
+            "confirmed_registrations": confirmed if confirmed >= 5 or confirmed == 0 else None,
+            "roster_records": len(roster) if len(roster) >= 5 or not roster else None,
+        },
+        "community_insights": community_insights(roster),
     }
 
 
@@ -343,7 +347,7 @@ BACKGROUND_GROUPS = (
 
 
 def community_insights(directory):
-    confirmed = [entry for entry in directory if entry["registration_status"] == "confirmed"]
+    roster = [entry for entry in directory if entry["registration_status"] in {"confirmed", "pending"}]
     groups = {
         "industry": (INDUSTRY_GROUPS, ("industry_categories", "professional_title", "professional_background", "expertise")),
         "background": (BACKGROUND_GROUPS, ("professional_title", "professional_background")),
@@ -351,7 +355,7 @@ def community_insights(directory):
     result = {}
     for kind, (rules, fields) in groups.items():
         counts = Counter()
-        for entry in confirmed:
+        for entry in roster:
             values = [entry.get(field) or "" for field in fields]
             text = " ".join(" ".join(value) if isinstance(value, list) else value for value in values)
             label = next((label for label, pattern in rules if pattern.search(text)), "Other or unspecified")

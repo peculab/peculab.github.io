@@ -130,31 +130,32 @@
   ],
   "attendees": [],
   "statistics": {
-    "confirmed_registrations": 34
+    "confirmed_registrations": 34,
+    "roster_records": 52
   },
   "community_insights": {
     "industry": [
       {
         "label": "Other or unspecified",
-        "count": 19
+        "count": 28
       },
       {
         "label": "Technology and engineering",
-        "count": 8
+        "count": 15
       }
     ],
     "background": [
       {
         "label": "Other or unspecified",
-        "count": 22
-      },
-      {
-        "label": "Business, operations and community",
-        "count": 6
+        "count": 31
       },
       {
         "label": "Engineering, technology and research",
-        "count": 6
+        "count": 12
+      },
+      {
+        "label": "Business, operations and community",
+        "count": 9
       }
     ]
   }
