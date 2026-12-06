@@ -79,7 +79,15 @@ function card(profile, options = {}) {
     }
   }
   const actions = element("div", "", "net-actions");
-  for (const link of [external(profile.linkedin_url, "LinkedIn"), external(profile.professional_website, "Website")]) {
+  const connection = external(profile.linkedin_url, "Connect on LinkedIn") ||
+    external(id("profile-contact").href, "Request an Introduction");
+  if (connection) actions.append(connection);
+  else if (event.organizerContactEmail) {
+    const introduction = element("a", "Request an Introduction", "button outline");
+    introduction.href = `mailto:${event.organizerContactEmail}?subject=${encodeURIComponent("NATEA networking introduction request")}`;
+    actions.append(introduction);
+  }
+  for (const link of [external(profile.professional_website, "Website")]) {
     if (link) actions.append(link);
   }
   const saved = Object.hasOwn(state.saved, profile.id);

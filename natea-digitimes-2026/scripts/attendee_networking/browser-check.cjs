@@ -51,6 +51,7 @@ async function run() {
     await page.route("**/data/public/networking.json", route => route.fulfill({json:synthetic}));
     await page.goto(base + "networking/");
     await page.getByText("2 profiles", {exact:true}).waitFor();
+    await page.locator("#directory-grid").getByRole("link", {name:"Request an Introduction"}).waitFor();
     assert.equal(await page.locator("main section").nth(1).getAttribute("id"), "directory");
     await page.locator("#directory-grid").getByText("Academic & Researcher", {exact:true}).waitFor();
     const directory = page.locator("#directory-grid");
@@ -71,7 +72,7 @@ async function run() {
     assert.match(await directory.locator("article").first().textContent(), /Blair Fixture/);
     await directory.getByText("Professional summary").click();
     await directory.getByText("Works on test systems.").waitFor();
-    assert.equal(await directory.getByRole("link", {name:"LinkedIn"}).getAttribute("href"), "https://www.linkedin.com/in/example/");
+    assert.equal(await directory.getByRole("link", {name:"Connect on LinkedIn"}).getAttribute("href"), "https://www.linkedin.com/in/example/");
     await directory.getByRole("button", {name:"Save profile for Avery Fixture"}).click();
     await page.locator("#saved-grid textarea").fill("Discuss sample research");
     await page.reload();

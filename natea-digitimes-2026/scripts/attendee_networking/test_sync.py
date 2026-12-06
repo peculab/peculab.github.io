@@ -85,6 +85,26 @@ class NetworkingDataTests(unittest.TestCase):
         self.assertNotIn("linkedin_url", public["attendees"][0])
         self.assertNotIn("organization", public["attendees"][0])
 
+    def test_workbook_enrichment_and_email_stay_in_organizer_directory(self):
+        rows = list(sync.table([
+            ["Name", "Registration Status", "Email", "Organization (enriched)",
+             "LinkedIn URL (candidate)", "Professional title / background", "Expertise"],
+            ["Test Person", "confirmed", "example@example.invalid", "Test Company",
+             "https://www.linkedin.com/in/unverified-example/", "Test engineer", "Testing"],
+        ], True))
+        people, duplicates = sync.normalize(rows, {})
+        person_id = next(iter(people))
+        sync.merge_reviews(people, {person_id: {"publication_consent": "approved"}}, {})
+        private = sync.organizer_directory(people, [])[0]
+        self.assertEqual(private["registration_email"], "example@example.invalid")
+        self.assertEqual(private["organization"], "Test Company")
+        self.assertEqual(private["linkedin_candidates"], ["https://www.linkedin.com/in/unverified-example/"])
+        public = sync.build_public(self.config, people, [], sync.summarize(people, duplicates))["attendees"][0]
+        self.assertEqual(public["display_name"], "Test Person")
+        self.assertNotIn("registration_email", public)
+        self.assertNotIn("linkedin_url", public)
+        self.assertNotIn("organization", public)
+
     def test_disallowed_profile_values(self):
         for fields in [
             {"linkedin_url": "https://linkedin.com.evil.example/in/example"},
