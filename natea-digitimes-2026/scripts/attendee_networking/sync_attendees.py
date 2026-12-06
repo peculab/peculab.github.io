@@ -317,7 +317,49 @@ def build_public(config, people, featured, summary):
         "taxonomy": config["taxonomy"], "featured": approved_featured,
         "attendees": sorted(attendees, key=lambda profile: profile["display_name"].casefold()),
         "statistics": {"confirmed_registrations": confirmed if confirmed >= 5 or confirmed == 0 else None},
+        "community_insights": community_insights(organizer_directory(people, [])),
     }
+
+
+# Broad groups prevent the release of rare specialties or identifiable intersections.
+INDUSTRY_GROUPS = (
+    ("Technology and engineering", re.compile(
+        r"\b(?:ai|llm|software|hardware|semiconductors?|engineer(?:ing)?|automation|robotics|"
+        r"computer|electrical|security|electronics|satellite|telecom\w*|cloud|photonic\w*|gis|data|technical)\b", re.I)),
+    ("Business and professional services", re.compile(
+        r"\b(?:business|finance|financial|invest\w*|consult\w*|strategy|marketing|real estate|product|retail|professional services)\b", re.I)),
+    ("Education and research", re.compile(
+        r"\b(?:research\w*|university|professor|academic\w*|education|student|phd)\b", re.I)),
+    ("Community and public service", re.compile(r"\b(?:community|nonprofit|government|public service)\b", re.I)),
+)
+BACKGROUND_GROUPS = (
+    ("Engineering, technology and research", re.compile(
+        r"\b(?:engineer\w*|developer|scientist|research\w*|software|ai|gis|science|analytics|technology|"
+        r"technical|professor|student|phd|semiconductors?)\b", re.I)),
+    ("Business, operations and community", re.compile(
+        r"\b(?:business|product|invest\w*|financ\w*|founder|president|manager|consult\w*|operations|community|"
+        r"leadership|marketing|strategy|director|executive|entrepreneur)\b", re.I)),
+)
+
+
+def community_insights(directory):
+    confirmed = [entry for entry in directory if entry["registration_status"] == "confirmed"]
+    groups = {
+        "industry": (INDUSTRY_GROUPS, ("industry_categories", "professional_title", "professional_background", "expertise")),
+        "background": (BACKGROUND_GROUPS, ("professional_title", "professional_background")),
+    }
+    result = {}
+    for kind, (rules, fields) in groups.items():
+        counts = Counter()
+        for entry in confirmed:
+            values = [entry.get(field) or "" for field in fields]
+            text = " ".join(" ".join(value) if isinstance(value, list) else value for value in values)
+            label = next((label for label, pattern in rules if pattern.search(text)), "Other or unspecified")
+            counts[label] += 1
+        result[kind] = [{"label": label, "count": count}
+                        for label, count in sorted(counts.items(), key=lambda entry: (-entry[1], entry[0]))
+                        if count >= 5]
+    return result
 
 
 def organizer_directory(people, featured):

@@ -105,6 +105,15 @@ class NetworkingDataTests(unittest.TestCase):
         self.assertNotIn("linkedin_url", public)
         self.assertNotIn("organization", public)
 
+    def test_community_insights_suppress_small_groups_and_pending_registrations(self):
+        results = sync.community_insights([
+            *[{"registration_status":"confirmed", "professional_title":"Software Engineer"} for _ in range(5)],
+            *[{"registration_status":"confirmed", "professional_title":"Investment Analyst"} for _ in range(4)],
+            {"registration_status":"pending", "professional_title":"Investment Analyst"},
+        ])
+        self.assertEqual(results["industry"], [{"label":"Technology and engineering", "count":5}])
+        self.assertEqual(results["background"], [{"label":"Engineering, technology and research", "count":5}])
+
     def test_disallowed_profile_values(self):
         for fields in [
             {"linkedin_url": "https://linkedin.com.evil.example/in/example"},

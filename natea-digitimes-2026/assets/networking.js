@@ -143,11 +143,14 @@ function renderLists() {
   for (const field of Object.keys(facets)) {
     filters[field] = [...id("filters").querySelectorAll(`input[name="${field}"]:checked`)].map(input => input.value);
   }
-  const results = directory(onSite, id("search").value, filters, id("sort").value, state.saved);
+  const results = directory(allProfiles, id("search").value, filters, id("sort").value, state.saved);
   id("results").textContent = `${results.length} ${results.length === 1 ? "profile" : "profiles"}`;
-  showCards("directory-grid", results.map(profile => card(profile)),
-    onSite.length ? "No profiles match. Try another search or clear the filters." : "Attendee profiles will appear as participants opt in to networking.");
-  showCards("featured-grid", data.featured.map(profile => card(profile)), "Featured profiles will appear after publication approval.");
+  id("profile-empty").hidden = results.length > 0;
+  for (const [container, grid, isFeatured] of [["featured", "featured-grid", true], ["community", "directory-grid", false]]) {
+    const group = results.filter(profile => Boolean(profile.featured) === isFeatured);
+    id(container).hidden = !group.length;
+    id(grid).replaceChildren(...group.map(profile => card(profile)));
+  }
   const selections = allProfiles.filter(profile => Object.hasOwn(state.saved, profile.id));
   const visible = selections.filter(profile => matches(profile, id("saved-search").value));
   showCards("saved-grid", visible.map(profile => card(profile, {notes: true})),
@@ -190,41 +193,32 @@ function filterDirectory(field, selection) {
 function renderInsights() {
   const metrics = [
     ["Confirmed registrations", data.statistics.confirmed_registrations ?? "Unavailable"],
-    ["Published attendee profiles", onSite.length],
-    ["Represented organizations", new Set(onSite.flatMap(profile => values(profile, "organization"))).size],
-    ["Represented industries", new Set(onSite.flatMap(profile => values(profile, "industry_categories")).filter(label => label !== "Other / Unclassified")).size],
-    ["Published featured profiles", data.featured.length],
+    ["Published profiles", allProfiles.length],
+    ["Organizations on published cards", new Set(allProfiles.flatMap(profile => values(profile, "organization"))).size],
   ];
   for (const [label, value] of metrics) {
     const metric = element("div", "", "net-metric");
     metric.append(element("strong", String(value)), element("span", label));
     id("metrics").append(metric);
   }
-  for (const [field, title, fallback] of [
-    ["industry_categories", "Industries", "Other / Unclassified"],
-    ["expertise_tags", "Professional expertise"],
-    ["career_stage", "Career stages", "Not Specified"],
-    ["networking_interests", "Networking interests"],
-  ]) {
+  for (const [field, title] of [["industry", "Industries"], ["background", "Professional backgrounds"]]) {
+    const rows = data.community_insights?.[field] ?? [];
+    if (!rows.length) continue;
     const panel = element("section", "", "net-chart");
     panel.append(element("h3", title));
-    const rows = distribution(onSite, field, fallback);
-    if (!rows.length) panel.append(element("p", "No published data."));
-    else {
-      const list = element("ul");
-      for (const [label, count] of rows) {
-        const row = element("li");
-        const labelText = `${label} (${count})`;
-        row.append(facets[field] ? button(labelText, () => filterDirectory(field, label)) : element("span", labelText));
-        const meter = element("meter");
-        meter.max = onSite.length;
-        meter.value = count;
-        meter.setAttribute("aria-label", labelText);
-        row.append(meter);
-        list.append(row);
-      }
-      panel.append(list);
+    const list = element("ul");
+    for (const { label, count } of rows) {
+      const row = element("li");
+      const labelText = `${label} (${count})`;
+      row.append(element("span", labelText));
+      const meter = element("meter");
+      meter.max = data.statistics.confirmed_registrations ?? Math.max(...rows.map(group => group.count));
+      meter.value = count;
+      meter.setAttribute("aria-label", labelText);
+      row.append(meter);
+      list.append(row);
     }
+    panel.append(list);
     id("charts").append(panel);
   }
 }
@@ -239,12 +233,22 @@ function initialize(payload) {
   data = payload;
   onSite = data.attendees;
   allProfiles = [...data.featured, ...onSite];
+  id("directory").hidden = !allProfiles.length;
+  for (const hash of ["#directory", "#featured", "#saved"]) {
+    const visible = hash === "#featured" ? data.featured.length > 0 : allProfiles.length > 0;
+    document.querySelectorAll(`a[href="${hash}"]`).forEach(link => { link.hidden = !visible; });
+  }
+  id("saved").hidden = !allProfiles.length;
   for (const [field, label] of Object.entries(facets)) {
-    const options = field === "expertise_tags" ? distribution(onSite, field).map(([tag]) => tag) : data.taxonomy[field];
+    const options = distribution(allProfiles, field).map(([label]) => label).filter(label => label !== "Not Specified");
     if (options.length) choices(id("filters"), field, label, options);
   }
-  const topics = [...new Set([...data.taxonomy.industry_categories, ...allProfiles.flatMap(profile => profile.expertise_tags || [])])].sort();
-  choices(id("interests"), "interest", "Choose industries and topics", topics, state.interests);
+  id("clear-filters").hidden = !id("filters").childElementCount;
+  const topics = [...new Set(allProfiles.filter(profile => profile.available_on_site).flatMap(profile =>
+    [...values(profile, "industry_categories"), ...values(profile, "expertise_tags")]
+  ))].sort();
+  id("recommendations").hidden = !topics.length;
+  if (topics.length) choices(id("interests"), "interest", "Choose industries and topics", topics, state.interests);
   id("sort").value = [...id("sort").options].some(option => option.value === state.sort) ? state.sort : "display_name";
   id("directory-form").addEventListener("submit", event => event.preventDefault());
   id("directory-form").addEventListener("input", renderLists);
@@ -285,6 +289,7 @@ function initialize(payload) {
   renderMap({
     name: data.event_label,
     profiles: allProfiles,
+    aggregates: data.community_insights?.industry ?? [],
     industry: label => filterDirectory("industry_categories", label),
     profile: profile => {
       id("profile-detail").replaceChildren(card(profile, {dialog: true}));

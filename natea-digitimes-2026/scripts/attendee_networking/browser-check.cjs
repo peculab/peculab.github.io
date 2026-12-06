@@ -32,7 +32,9 @@ async function run() {
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(base);
     await page.getByRole("link", {name:"Networking", exact:true}).click();
-    await page.getByText("Attendee profiles will appear as participants opt in").waitFor();
+    await page.getByRole("heading", {name:"NATEA Seattle Networking & Community Hub"}).waitFor();
+    await page.locator("#featured-grid article").first().waitFor();
+    assert.equal(await page.locator("#community").isVisible(), false);
     await page.getByRole("link", {name:"Event home"}).click();
     assert.equal(page.url(), base);
     const live = JSON.parse(fs.readFileSync(path.join(root, prefix, "data/public/networking.json"), "utf8"));
@@ -50,7 +52,11 @@ async function run() {
     };
     await page.route("**/data/public/networking.json", route => route.fulfill({json:synthetic}));
     await page.goto(base + "networking/");
-    await page.getByText("2 profiles", {exact:true}).waitFor();
+    await page.getByText("3 profiles", {exact:true}).waitFor();
+    await page.locator("#search").fill("Casey Fixture");
+    await page.locator("#featured-grid").getByRole("heading", {name:"Casey Fixture"}).waitFor();
+    assert.equal(await page.locator("#community").isVisible(), false);
+    await page.locator("#search").fill("");
     await page.locator("#directory-grid").getByRole("link", {name:"Request an Introduction"}).waitFor();
     assert.equal(await page.locator("main section").nth(1).getAttribute("id"), "directory");
     await page.locator("#directory-grid").getByText("Academic & Researcher", {exact:true}).waitFor();
@@ -67,7 +73,7 @@ async function run() {
     await page.locator("#filters").getByLabel("Integrated circuits", {exact:true}).check();
     assert.equal(await directory.locator("article").count(), 1);
     await page.locator("#filters").getByLabel("Integrated circuits", {exact:true}).uncheck();
-    await page.getByText("Sort attendees", {exact:true}).click();
+    await page.getByText("Sort profiles", {exact:true}).click();
     await page.locator("#sort").selectOption("organization");
     assert.match(await directory.locator("article").first().textContent(), /Blair Fixture/);
     await directory.getByText("Professional summary").click();
@@ -88,8 +94,8 @@ async function run() {
     await page.locator("#interests").getByLabel(ai, {exact:true}).check();
     assert.equal(await page.locator("#recommendation-grid article").count(), 1);
     assert.match(await page.locator("#recommendation-grid").textContent(), /Relevant expertise or industry/);
-    await page.locator("#charts").getByRole("button", {name:`${ai} (1)`,exact:true}).click();
-    assert.equal(await directory.locator("article").count(), 1);
+    await page.locator("#charts").getByRole("heading", {name:"Industries"}).waitFor();
+    assert.equal(await page.locator("#charts button").count(), 0);
     await page.locator("#map").getByRole("button", {name:"Avery Fixture"}).press("Enter");
     await page.getByRole("dialog").getByRole("heading", {name:"Avery Fixture"}).waitFor();
     await page.getByRole("button", {name:"Close profile"}).click();
