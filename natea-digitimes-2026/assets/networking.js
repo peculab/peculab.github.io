@@ -16,6 +16,27 @@ const button = (text, action) => {
 };
 const empty = text => element("p", text, "net-empty");
 const event = typeof EVENT_CONFIG === "object" ? EVENT_CONFIG : {};
+const join = id("join-networking");
+const configuredForm = event.networkingFormUrl;
+if (typeof configuredForm === "string") {
+  try {
+    const form = new URL(configuredForm);
+    const shortLink = form.hostname === "forms.gle" && /^\/[A-Za-z0-9_-]+\/?$/.test(form.pathname);
+    const responderLink = form.hostname === "docs.google.com" &&
+      /^\/forms\/d\/(?:e\/)?[A-Za-z0-9_-]+\/viewform\/?$/.test(form.pathname);
+    if (form.protocol === "https:" && !form.username && !form.password && !form.port && (shortLink || responderLink)) {
+      join.href = form.href;
+      join.setAttribute("aria-describedby", "join-notice");
+      id("join-fallback").hidden = true;
+    }
+  } catch {
+    // Keep the organizer contact available if the configured link is invalid.
+  }
+}
+if (event.organizerContactEmail) {
+  id("join-contact").href = `mailto:${event.organizerContactEmail}`;
+  id("profile-contact").href = `mailto:${event.organizerContactEmail}`;
+}
 const key = `networking:${event.slug || "natea-digitimes-2026"}:v1`;
 let state;
 try { state = JSON.parse(localStorage.getItem(key)); } catch { state = null; }
@@ -271,7 +292,6 @@ function initialize(payload) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
-  if (event.organizerContactEmail) id("profile-contact").href = `mailto:${event.organizerContactEmail}`;
   renderLists();
   renderInsights();
   renderMap({

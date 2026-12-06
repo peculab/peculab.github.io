@@ -53,6 +53,7 @@ const EVENT_CONFIG = {
     "photo": "assets/speakers/colley-hwang.jpg"
   },
   "organizerContactEmail": null,
+  "networkingFormUrl": null,
   "refundPolicy": null,
   "accessibilityContact": null,
   "discussionThemesConfirmed": false,

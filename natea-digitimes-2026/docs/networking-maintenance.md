@@ -17,6 +17,30 @@ For CSV, export the consolidated roster using UTF-8 and keep the registration st
 
 For authenticated Drive sync, obtain an authorized Drive read access token for the organizer’s account through the organization’s OAuth flow. Set it as `NATEA_DRIVE_ACCESS_TOKEN` in the current process environment and use `--source google-drive`. Set `NATEA_DRIVE_FILE_ID` to the source workbook ID. The importer uses Drive’s file download endpoint. Keep its sharing settings private.
 
+## Collect directory submissions with Google Forms
+
+Create a form titled **Join the NATEA Seattle DIGITIMES 2026 Networking Directory**. Put this notice before the questions:
+
+> Joining the directory is optional. NATEA Seattle will review your submission and may display the professional details you choose to share on the publicly accessible event networking page. Registration and contact information stay private. Contact NATEA Seattle to correct, hide, or remove your profile.
+
+Use these questions:
+
+| Question | Type |
+| --- | --- |
+| Name as it should appear in the directory | Required short answer |
+| Organization | Optional short answer |
+| Professional title | Optional short answer |
+| LinkedIn profile URL | Optional short answer with URL validation |
+| Professional background | Optional paragraph |
+| Career stage | Optional dropdown using the event taxonomy |
+| Areas of interest | Optional checkboxes using the event taxonomy |
+| Registration email used to match your submission. This stays private. | Required short answer with email validation |
+| I agree that NATEA Seattle may publicly display the professional information I chose to submit for this event. | Required checkbox with one affirmative option |
+
+Publish the form, leave respondent access appropriate for the event, and keep response summaries and the linked response spreadsheet restricted to organizers. Copy the published responder link into `networkingFormUrl` in `config.js`. Use a Google Forms `viewform` link or `forms.gle` short link. Keep the registration workbook and form editing link private.
+
+Match each response to a confirmed registration by registration email in the private review files. Use the existing `confirmed-card-approvals.csv` and `directory_batch.py apply --event-dir .` workflow. Copy only the professional fields the participant opted to share and record the submission date as the permission basis. A LinkedIn URL is optional. Review the public export before committing it. For a correction, update the approved card and export again. For a hide or removal request, revoke publication permission and regenerate the dataset. Use the existing featured approval sheet for featured cards.
+
 ## Review and enrich
 
 - Open `organizer-review.csv` and `summary.json` for every normalized record and aggregate results. The two roster scopes remain visible in `normalized.json`. Keep `identity-registry.json` together with `decisions.json` on every run so bookmarks survive updates. Keep `aliases.json` in the same folder. Its keys are normalized lowercase source names and its values are organizer-confirmed display names.
