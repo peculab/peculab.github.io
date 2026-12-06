@@ -53,9 +53,97 @@
       "Not Specified"
     ]
   },
-  "featured": [],
+  "featured": [
+    {
+      "id": "featured-colley-hwang",
+      "display_name": "Colley Hwang",
+      "organization": "DIGITIMES",
+      "professional_summary": "Keynote speaker for the forum on AI, semiconductors, and global supply chains.",
+      "industry_categories": [
+        "Semiconductors & Hardware",
+        "Supply Chain & Manufacturing"
+      ],
+      "expertise_tags": [
+        "Semiconductors",
+        "Technology supply chains"
+      ],
+      "linkedin_url": "https://www.linkedin.com/in/colley-hwang-06a8205/",
+      "avatar_url": "../assets/speakers/colley-hwang.jpg",
+      "event_roles": [
+        "Keynote Speaker"
+      ],
+      "featured": true,
+      "available_on_site": false
+    },
+    {
+      "id": "featured-davis-hwang",
+      "display_name": "Davis Hwang",
+      "organization": "NATEA Seattle",
+      "linkedin_url": "https://www.linkedin.com/in/davis-hwang-27445717/",
+      "event_roles": [
+        "President"
+      ],
+      "featured": true,
+      "available_on_site": false
+    },
+    {
+      "id": "featured-shih-chieh-hsu",
+      "display_name": "Shih-Chieh Hsu",
+      "organization": "NATEA Seattle",
+      "professional_title": "Professor of Physics, University of Washington",
+      "industry_categories": [
+        "Academia & Research"
+      ],
+      "expertise_tags": [
+        "Particle physics"
+      ],
+      "linkedin_url": "https://www.linkedin.com/in/shih-chieh-hsu-hep/",
+      "event_roles": [
+        "Vice President"
+      ],
+      "featured": true,
+      "available_on_site": false
+    },
+    {
+      "id": "featured-pecu-tsai",
+      "display_name": "Pecu Tsai",
+      "organization": "NATEA Seattle",
+      "linkedin_url": "https://www.linkedin.com/in/pecutsai/",
+      "event_roles": [
+        "Secretary General & Event Director"
+      ],
+      "featured": true,
+      "available_on_site": true
+    }
+  ],
   "attendees": [],
   "statistics": {
     "confirmed_registrations": 34
+  },
+  "community_insights": {
+    "industry": [
+      {
+        "label": "Other or unspecified",
+        "count": 19
+      },
+      {
+        "label": "Technology and engineering",
+        "count": 8
+      }
+    ],
+    "background": [
+      {
+        "label": "Other or unspecified",
+        "count": 22
+      },
+      {
+        "label": "Business, operations and community",
+        "count": 6
+      },
+      {
+        "label": "Engineering, technology and research",
+        "count": 6
+      }
+    ]
   }
 }

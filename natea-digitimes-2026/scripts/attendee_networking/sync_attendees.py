@@ -37,6 +37,12 @@ HEADERS = {
     "notes": ("備註／待核對", "Review Notes"),
     "order": ("Order ID", "訂單編號"),
     "linkedin": ("LinkedIn", "LinkedIn URL"),
+    "linkedin_candidate": ("LinkedIn URL (candidate)",),
+    "enriched_organization": ("Organization (enriched)",),
+    "enriched_background": ("Professional title / background",),
+    "enriched_expertise": ("Expertise",),
+    "enriched_verification": ("Verification status",),
+    "enriched_source": ("Research source",),
 }
 MISSING = {"", "待補", "n/a", "unknown", "not specified", "—"}
 LINKEDIN = re.compile(r"https://(?:www\.)?linkedin\.com/in/[\w%-]+/?", re.I | re.ASCII)
@@ -102,6 +108,7 @@ def roster_rows(source, config):
 
 
 def table(rows, consolidated):
+    rows = iter(rows)
     for headers in rows:
         columns = {clean(value).casefold(): index for index, value in enumerate(headers)}
         mapping = {
@@ -155,7 +162,7 @@ def normalize(rows, registry, name_aliases=None):
             "consolidated": False, "registration_status": "pending", "original_organization": "",
             "original_background": "", "is_member": False, "checked_in": False,
             "volunteer_status": "unknown", "source_notes": [], "orders": {}, "preferred_name": "",
-            "attendee_linkedin_url": None,
+            "attendee_linkedin_url": None, "registration_email": "", "workbook_enrichment": {},
         })
         record["consolidated"] |= consolidated
         for field, value in [("original_names", raw["name"]), ("name_aliases", raw["name"] if raw["name"] != name else ""), ("source_notes", raw["notes"])]:
@@ -164,6 +171,12 @@ def normalize(rows, registry, name_aliases=None):
         for field, value in [("original_organization", raw["organization"]), ("original_background", raw["background"]), ("preferred_name", raw["preferred_name"])]:
             if value and not record[field]:
                 record[field] = value
+        if email_key and not record["registration_email"]:
+            record["registration_email"] = raw["email"]
+        for field in ("linkedin_candidate", "enriched_organization", "enriched_background", "enriched_expertise",
+                      "enriched_verification", "enriched_source"):
+            if raw.get(field):
+                record["workbook_enrichment"].setdefault(field, raw[field])
         if LINKEDIN.fullmatch(raw["linkedin"]):
             record["attendee_linkedin_url"] = raw["linkedin"]
         record["is_member"] |= raw["member"].casefold() in {"是", "yes", "true"}
@@ -274,7 +287,7 @@ def build_public(config, people, featured, summary):
             suppressed_ids.add(linked["id"])
         if item.get("publication_consent") != "approved":
             continue
-        eligible = bool(linked and linked["registration_status"] == "confirmed" and item.get("attending_in_person") is True)
+        eligible = item.get("attending_in_person") is True
         person_id = item["id"]
         if person_id in feature_ids:
             raise ValueError("Duplicate featured ID.")
@@ -304,7 +317,115 @@ def build_public(config, people, featured, summary):
         "taxonomy": config["taxonomy"], "featured": approved_featured,
         "attendees": sorted(attendees, key=lambda profile: profile["display_name"].casefold()),
         "statistics": {"confirmed_registrations": confirmed if confirmed >= 5 or confirmed == 0 else None},
+        "community_insights": community_insights(organizer_directory(people, [])),
     }
+
+
+# Broad groups prevent the release of rare specialties or identifiable intersections.
+INDUSTRY_GROUPS = (
+    ("Technology and engineering", re.compile(
+        r"\b(?:ai|llm|software|hardware|semiconductors?|engineer(?:ing)?|automation|robotics|"
+        r"computer|electrical|security|electronics|satellite|telecom\w*|cloud|photonic\w*|gis|data|technical)\b", re.I)),
+    ("Business and professional services", re.compile(
+        r"\b(?:business|finance|financial|invest\w*|consult\w*|strategy|marketing|real estate|product|retail|professional services)\b", re.I)),
+    ("Education and research", re.compile(
+        r"\b(?:research\w*|university|professor|academic\w*|education|student|phd)\b", re.I)),
+    ("Community and public service", re.compile(r"\b(?:community|nonprofit|government|public service)\b", re.I)),
+)
+BACKGROUND_GROUPS = (
+    ("Engineering, technology and research", re.compile(
+        r"\b(?:engineer\w*|developer|scientist|research\w*|software|ai|gis|science|analytics|technology|"
+        r"technical|professor|student|phd|semiconductors?)\b", re.I)),
+    ("Business, operations and community", re.compile(
+        r"\b(?:business|product|invest\w*|financ\w*|founder|president|manager|consult\w*|operations|community|"
+        r"leadership|marketing|strategy|director|executive|entrepreneur)\b", re.I)),
+)
+
+
+def community_insights(directory):
+    confirmed = [entry for entry in directory if entry["registration_status"] == "confirmed"]
+    groups = {
+        "industry": (INDUSTRY_GROUPS, ("industry_categories", "professional_title", "professional_background", "expertise")),
+        "background": (BACKGROUND_GROUPS, ("professional_title", "professional_background")),
+    }
+    result = {}
+    for kind, (rules, fields) in groups.items():
+        counts = Counter()
+        for entry in confirmed:
+            values = [entry.get(field) or "" for field in fields]
+            text = " ".join(" ".join(value) if isinstance(value, list) else value for value in values)
+            label = next((label for label, pattern in rules if pattern.search(text)), "Other or unspecified")
+            counts[label] += 1
+        result[kind] = [{"label": label, "count": count}
+                        for label, count in sorted(counts.items(), key=lambda entry: (-entry[1], entry[0]))
+                        if count >= 5]
+    return result
+
+
+def organizer_directory(people, featured):
+    """Keep the organizer's contact and discovery view outside website exports."""
+    directory = {}
+    for person_id, row in people.items():
+        if not row["consolidated"]:
+            continue
+        review = row["review"]
+        profile = review.get("profile", {})
+        source = row["workbook_enrichment"]
+        candidate = source.get("linkedin_candidate", "")
+        organizer_link = review.get("organizer_linkedin_url", "")
+        if not organizer_link and source.get("enriched_verification", "").casefold() == "organizer provided":
+            organizer_link = candidate
+        status = review.get("linkedin_verification", row["identity_verification"])
+        verified = profile.get("linkedin_url") if status == "verified" else ""
+        linkedin = organizer_link or row["attendee_linkedin_url"] or verified or ""
+        directory[person_id] = {
+            "id": person_id,
+            "display_name": row["display_name"],
+            "registration_status": row["registration_status"],
+            "registration_email": row["registration_email"],
+            "organization": organizer_value(profile, row, "organization", "enriched_organization", "original_organization"),
+            "professional_title": organizer_value(profile, row, "professional_title", "enriched_background"),
+            "professional_background": profile.get("professional_summary") or source.get("enriched_background") or row["original_background"],
+            "expertise": profile.get("expertise_tags") or source.get("enriched_expertise") or [],
+            "industry_categories": profile.get("industry_categories", []),
+            "career_stage": profile.get("career_stage", ""),
+            "linkedin_url": linkedin if LINKEDIN.fullmatch(linkedin) else "",
+            "linkedin_candidates": list(dict.fromkeys([*review.get("candidate_urls", []), *([candidate] if candidate else [])])),
+            "linkedin_status": "organizer_provided" if organizer_link else "attendee_provided" if row["attendee_linkedin_url"] else "verified" if verified else "",
+            "research_source": source.get("enriched_source", ""),
+            "verification_status": source.get("enriched_verification") or row["identity_verification"],
+            "publication_consent": row["publication_consent"],
+            "contact_action": "registration_email" if row["registration_email"] else "organizer_introduction",
+            "featured": False,
+        }
+    for item in featured:
+        match = item.get("roster_id")
+        if match not in directory:
+            exact = [key for key, row in directory.items()
+                     if row["display_name"].casefold() == item["display_name"].casefold()]
+            match = exact[0] if len(exact) == 1 else item["id"]
+        entry = directory.setdefault(match, {"id": match, "registration_status": "featured_only",
+                                             "contact_action": "organizer_introduction"})
+        source_profile = {**item.get("private_profile_draft", {}), **item}
+        entry.update({field: source_profile[field] for field in ("display_name", "organization", "professional_title",
+                                                       "career_stage", "industry_categories", "linkedin_url",
+                                                       "event_roles", "publication_consent", "attending_in_person") if field in source_profile})
+        entry.update(featured=True, linkedin_status="organizer_provided")
+        if source_profile.get("professional_summary"):
+            entry["professional_background"] = source_profile["professional_summary"]
+        if source_profile.get("expertise_tags"):
+            entry["expertise"] = source_profile["expertise_tags"]
+        private_draft = item.get("private_profile_draft", {})
+        if item.get("full_name") or private_draft.get("full_name"):
+            entry["full_name"] = item.get("full_name") or private_draft.get("full_name")
+    return list(directory.values())
+
+
+def organizer_value(profile, row, key, enrichment_key, registration_key=None):
+    value = profile.get(key)
+    if row["professional_verification"] == "organizer_provided" and value:
+        return value
+    return row["workbook_enrichment"].get(enrichment_key) or row.get(registration_key, "") or value or ""
 
 
 def summarize(people, duplicates):
@@ -336,6 +457,8 @@ def report(private, people):
         "id", "original_names", "display_name", "registration_status", "previous_registration_status",
         "new_record", "attending_in_person", "original_organization", "original_background",
         "organization", "professional_title", "linkedin_url", "candidate_urls", "source_urls",
+        "registration_email", "workbook_organization", "workbook_background", "workbook_expertise",
+        "workbook_verification", "workbook_source",
         "industry_categories", "expertise_tags", "identity_verification", "professional_verification",
         "match_confidence", "publication_consent", "missing_information", "review_notes", "last_verified_at",
     )
@@ -346,6 +469,17 @@ def report(private, people):
             reviewed = row["review"]
             item = {**reviewed.get("profile", {}), **row, **reviewed}
             item["linkedin_url"] = item.get("linkedin_url") or reviewed.get("organizer_linkedin_url") or row["attendee_linkedin_url"]
+            enrichment = row["workbook_enrichment"]
+            item.update(
+                workbook_organization=enrichment.get("enriched_organization"),
+                workbook_background=enrichment.get("enriched_background"),
+                workbook_expertise=enrichment.get("enriched_expertise"),
+                workbook_verification=enrichment.get("enriched_verification"),
+                workbook_source=enrichment.get("enriched_source"),
+            )
+            candidate = enrichment.get("linkedin_candidate")
+            item["candidate_urls"] = list(dict.fromkeys([*(item.get("candidate_urls") or []),
+                                                          *([candidate] if candidate else [])]))
             for field in fields:
                 value = item.get(field)
                 if isinstance(value, list):
@@ -386,9 +520,28 @@ def main():
     merge_reviews(people, decisions, previous)
     summary = summarize(people, duplicates)
     public = build_public(config, people, featured, summary)
-    summary.update(published_featured=len(public["featured"]), published_attendees=len(public["attendees"]))
+    directory = organizer_directory(people, featured)
+    identified_urls = {
+        url.rstrip("/") for entry in directory
+        for url in [entry.get("linkedin_url") or "", *entry.get("linkedin_candidates", [])]
+        if LINKEDIN.fullmatch(url)
+    }
+    summary.update(
+        published_featured=len(public["featured"]), published_attendees=len(public["attendees"]),
+        organizer_directory_profiles=len(directory), identified_linkedin_urls=len(identified_urls),
+        organizer_provided_linkedin_profiles=sum(entry.get("linkedin_status") == "organizer_provided" for entry in directory),
+        verified_linkedin_profiles=sum(entry.get("linkedin_status") == "verified" for entry in directory),
+        profiles_with_professional_background=sum(bool(entry.get("professional_background") or entry.get("professional_title")) for entry in directory),
+        roster_with_registration_email=sum(row["consolidated"] and bool(row["registration_email"]) for row in people.values()),
+        organizer_directory_with_contact=sum(bool(entry["contact_action"]) for entry in directory),
+        published_organizations=len({entry["organization"] for entry in [*public["featured"], *public["attendees"]] if entry.get("organization")}),
+        published_industries=len({industry for entry in [*public["featured"], *public["attendees"]] for industry in entry.get("industry_categories", [])}),
+    )
     save_json(private / "identity-registry.json", registry)
-    save_json(private / "normalized.json", {"roster": list(people.values()), "featured_review": featured})
+    save_json(private / "normalized.json", {
+        "roster": list(people.values()), "featured_review": featured,
+        "directory": directory,
+    })
     save_json(private / "summary.json", summary)
     if not (private / "decisions.json").exists():
         save_json(private / "decisions.json", decisions)

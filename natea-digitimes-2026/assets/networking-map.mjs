@@ -6,7 +6,7 @@ const svgElement = (tag, attributes = {}) => {
   return node;
 };
 
-export function renderMap({ name, profiles, industry, profile }) {
+export function renderMap({ name, profiles, aggregates = [], industry, profile }) {
   const map = document.getElementById("map");
   const status = document.getElementById("map-status");
 
@@ -23,6 +23,8 @@ export function renderMap({ name, profiles, industry, profile }) {
   };
   fill(industrySelect, "industry_categories", "Other / Unclassified");
   fill(orgSelect, "organization");
+  document.getElementById("map-industry-control").hidden = industrySelect.options.length < 2;
+  document.getElementById("map-organization-control").hidden = orgSelect.options.length < 2;
 
   function resize() {
     graph.setAttribute("viewBox", `0 0 ${width} ${height}`);
@@ -39,13 +41,19 @@ export function renderMap({ name, profiles, industry, profile }) {
       (!orgSelect.value || person.organization === orgSelect.value));
     const industries = distribution(shown, "industry_categories", "Other / Unclassified").map(([label]) => label);
     const organizations = distribution(shown, "organization").map(([label]) => label);
-    height = Math.max(320, 68 * Math.max(shown.length, industries.length, organizations.length));
+    const shownAggregates = industrySelect.value || orgSelect.value ? [] : aggregates;
+    height = Math.max(320, 68 * Math.max(shown.length, industries.length + shownAggregates.length, organizations.length));
     status.textContent = shown.length ? `${shown.length} published profiles in view` : "No published profiles in this view.";
     const column = (items, x, label, action) => items.map((item, index) => ({
       x, y: height * (index + .5) / items.length, label: label(item), action: () => action(item), item,
     }));
     const center = {x: 145, y: height / 2, label: name};
-    const groups = column(industries, 410, value => value, value => industry(value));
+    const groups = column([...industries, ...shownAggregates], 410,
+      value => typeof value === "string" ? value : `${value.label} (${value.count})`,
+      value => industry(value));
+    for (const group of groups) {
+      if (typeof group.item !== "string") group.action = null;
+    }
     const orgs = column(organizations, 675, value => value, value => {
       orgSelect.value = value;
       draw();
@@ -62,7 +70,7 @@ export function renderMap({ name, profiles, industry, profile }) {
       line.append(title);
       graph.append(line);
     }
-    for (const group of groups) edge(center, group, "Industry represented at the event");
+    for (const group of groups) edge(center, group, group.action ? "Industry on a public profile" : "Aggregate industry from registration data");
     for (const person of people) {
       for (const group of groups.filter(group => industryOf(person.item).includes(group.item))) {
         const organization = orgs.find(org => org.item === person.item.organization);
