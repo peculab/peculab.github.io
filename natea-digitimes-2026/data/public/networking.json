@@ -114,6 +114,18 @@
       ],
       "featured": true,
       "available_on_site": true
+    },
+    {
+      "id": "featured-arry-yu",
+      "display_name": "Arry Yu",
+      "organization": "Yellow Umbrella Ventures",
+      "professional_title": "Managing Director",
+      "event_roles": [
+        "Event Collaboration & Community Engagement"
+      ],
+      "linkedin_url": "https://www.linkedin.com/in/arryshin/",
+      "featured": true,
+      "available_on_site": false
     }
   ],
   "attendees": [],
