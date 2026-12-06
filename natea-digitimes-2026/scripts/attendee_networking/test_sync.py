@@ -72,6 +72,19 @@ class NetworkingDataTests(unittest.TestCase):
         sync.merge_reviews(people, decisions, {})
         self.assertEqual(sync.build_public(self.config, people, featured, sync.summarize(people, 0))["attendees"], [])
 
+    def test_confirmed_participant_can_publish_without_enrichment(self):
+        rows = list(sync.table([["Name", "Registration Status"], ["Basic Fixture", "confirmed"], ["Pending Fixture", "pending"]], True))
+        people, duplicates = sync.normalize(rows, {})
+        decisions = {
+            person_id: {"publication_consent": "approved", "profile": {"organization": "Tentative employer", "linkedin_url": "https://www.linkedin.com/in/unverified-example/"}}
+            for person_id in people
+        }
+        sync.merge_reviews(people, decisions, {})
+        public = sync.build_public(self.config, people, [], sync.summarize(people, duplicates))
+        self.assertEqual([p["display_name"] for p in public["attendees"]], ["Basic Fixture"])
+        self.assertNotIn("linkedin_url", public["attendees"][0])
+        self.assertNotIn("organization", public["attendees"][0])
+
     def test_disallowed_profile_values(self):
         for fields in [
             {"linkedin_url": "https://linkedin.com.evil.example/in/example"},

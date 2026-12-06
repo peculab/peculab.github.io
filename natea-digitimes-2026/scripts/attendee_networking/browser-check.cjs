@@ -32,7 +32,7 @@ async function run() {
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(base);
     await page.getByRole("link", {name:"Networking", exact:true}).click();
-    await page.getByText("Attendee profiles will appear once").waitFor();
+    await page.getByText("Attendee profiles will appear as participants opt in").waitFor();
     await page.getByRole("link", {name:"Event home"}).click();
     assert.equal(page.url(), base);
     const live = JSON.parse(fs.readFileSync(path.join(root, prefix, "data/public/networking.json"), "utf8"));
@@ -51,11 +51,13 @@ async function run() {
     await page.route("**/data/public/networking.json", route => route.fulfill({json:synthetic}));
     await page.goto(base + "networking/");
     await page.getByText("2 profiles", {exact:true}).waitFor();
+    assert.equal(await page.locator("main section").nth(1).getAttribute("id"), "directory");
+    await page.locator("#directory-grid").getByText("Academic & Researcher", {exact:true}).waitFor();
     const directory = page.locator("#directory-grid");
     await page.locator("#search").fill("測試");
     assert.equal(await directory.locator("article").count(), 1);
     await page.getByRole("button", {name:"Clear Filters"}).click();
-    await page.locator("#filters summary").getByText("Industry", {exact:true}).click();
+    await page.locator("#filters summary").getByText("Professional background", {exact:true}).click();
     await page.locator("#filters").getByLabel(ai, {exact:true}).check();
     assert.equal(await directory.locator("article").count(), 1);
     await page.locator("#filters").getByLabel(hardware, {exact:true}).check();
@@ -64,12 +66,13 @@ async function run() {
     await page.locator("#filters").getByLabel("Integrated circuits", {exact:true}).check();
     assert.equal(await directory.locator("article").count(), 1);
     await page.locator("#filters").getByLabel("Integrated circuits", {exact:true}).uncheck();
+    await page.getByText("Sort attendees", {exact:true}).click();
     await page.locator("#sort").selectOption("organization");
     assert.match(await directory.locator("article").first().textContent(), /Blair Fixture/);
     await directory.getByText("Professional summary").click();
     await directory.getByText("Works on test systems.").waitFor();
     assert.equal(await directory.getByRole("link", {name:"LinkedIn"}).getAttribute("href"), "https://www.linkedin.com/in/example/");
-    await directory.getByRole("button", {name:"Bookmark Avery Fixture"}).click();
+    await directory.getByRole("button", {name:"Save profile for Avery Fixture"}).click();
     await page.locator("#saved-grid textarea").fill("Discuss sample research");
     await page.reload();
     await page.locator("#saved-grid textarea").waitFor();

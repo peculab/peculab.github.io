@@ -214,12 +214,9 @@ def merge_reviews(people, decisions, previous):
 
 
 def publication_allowed(row):
-    review = row["review"]
     return (
         row["publication_consent"] == "approved"
-        and row["identity_verification"] in VERIFIED
-        and row["professional_verification"] in VERIFIED
-        and isinstance(review.get("profile"), dict)
+        and row["identity_verification"] != "ambiguous"
     )
 
 
@@ -273,7 +270,7 @@ def build_public(config, people, featured, summary):
         linked = people.get(item.get("roster_id"))
         if linked is None and len(matches) == 1:
             linked = matches[0]
-        if linked:
+        if linked and (item.get("attending_in_person") is False or item.get("publication_consent") == "approved"):
             suppressed_ids.add(linked["id"])
         if item.get("publication_consent") != "approved":
             continue
@@ -289,7 +286,17 @@ def build_public(config, people, featured, summary):
             continue
         if not row["consolidated"] or row["registration_status"] != "confirmed" or row["attending_in_person"] is False:
             continue
-        profile = row["review"]["profile"]
+        review = row["review"]
+        reviewed_profile = review.get("profile", {})
+        profile = {"display_name": reviewed_profile.get("display_name") or row["display_name"]}
+        if row["professional_verification"] in {"verified", "organizer_provided", "attendee_provided"}:
+            profile.update(reviewed_profile)
+        # A tentative enrichment URL never blocks an eligible directory listing.
+        profile.pop("linkedin_url", None)
+        linkedin_status = review.get("linkedin_verification", row["identity_verification"])
+        linkedin_url = reviewed_profile.get("linkedin_url") or ""
+        if linkedin_status in {"verified", "organizer_provided", "attendee_provided"} and LINKEDIN.fullmatch(linkedin_url):
+            profile["linkedin_url"] = linkedin_url
         attendees.append(project(profile, person_id, False, row["attending_in_person"] is True, config))
     confirmed = summary["confirmed_registrations"]
     return {

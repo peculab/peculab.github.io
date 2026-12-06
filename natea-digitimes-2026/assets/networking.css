@@ -1,12 +1,12 @@
 .forum-nav,.net-jump,.net-actions,.net-filter-row { display:flex; flex-wrap:wrap; gap:.65rem 1rem; align-items:center; }
 .forum-nav a { font-weight:700; }
 .forum-nav [aria-current] { color:var(--navy); text-decoration-thickness:.18em; }
-.net-hero { padding-block:clamp(3rem,8vw,7rem); background:radial-gradient(ellipse at 86% 30%,#203b5b,var(--navy) 60%); }
+.net-hero { padding-block:clamp(1.5rem,4vw,3.5rem); background:radial-gradient(ellipse at 86% 30%,#203b5b,var(--navy) 60%); }
 .net-hero .intro { font-size:1.125rem; }
-.net-hero .net-facts { color:#e1c896; margin-top:1.5rem; }
+.net-hero .net-facts { color:#e1c896; margin-top:.75rem; }
 .net-jump { padding-block:1rem; border-bottom:1px solid var(--border); }
 .net-jump a { font-weight:650; }
-.networking .section { padding-block:clamp(2.5rem,5vw,5rem); }
+.networking .section { padding-block:clamp(1.75rem,4vw,3.5rem); }
 .networking h2 { max-width:31ch; }
 .net-grid,.net-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16.5rem),1fr)); gap:1rem; }
 #featured-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
@@ -22,6 +22,7 @@
 .net-count { margin-left:.45rem; }
 .net-empty { grid-column:1/-1; color:var(--muted); }
 .net-controls { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:1rem; margin-bottom:1rem; }
+.net-sort { align-self:end; }
 .net-controls .net-filter-row { grid-column:1/-1; }
 .net-controls button[type=reset] { justify-self:start; }
 .networking label { display:grid; gap:.2rem; font-weight:650; }

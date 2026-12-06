@@ -67,7 +67,8 @@ function card(profile, options = {}) {
     group.append(...tags.map(tag => element("span", tag, "net-tag")));
     node.append(group);
   }
-  if (profile.networking_interests?.length) node.append(element("p", `Networking interests: ${profile.networking_interests.join(", ")}`));
+  if (profile.career_stage && profile.career_stage !== "Not Specified") node.append(element("p", profile.career_stage));
+  if (profile.networking_interests?.length) node.append(element("p", `Areas of interest: ${profile.networking_interests.join(", ")}`));
   if (options.reasons) node.append(element("p", `Relevant expertise or industry: ${options.reasons.join(", ")}`));
   if (profile.professional_summary) {
     if (options.dialog || profile.featured) node.append(element("p", profile.professional_summary));
@@ -82,7 +83,7 @@ function card(profile, options = {}) {
     if (link) actions.append(link);
   }
   const saved = Object.hasOwn(state.saved, profile.id);
-  const bookmark = button(saved ? "Remove bookmark" : "Bookmark", () => {
+  const bookmark = button(saved ? "Remove from list" : "Save profile", () => {
     if (Object.hasOwn(state.saved, profile.id)) delete state.saved[profile.id];
     else state.saved[profile.id] = "";
     const place = node.closest(".net-grid")?.id;
@@ -116,10 +117,10 @@ function card(profile, options = {}) {
 
 function updateBookmark(button, profile) {
   const saved = Object.hasOwn(state.saved, profile.id);
-  button.textContent = saved ? "Remove bookmark" : "Bookmark";
+  button.textContent = saved ? "Remove from list" : "Save profile";
   button.dataset.profile = profile.id;
   button.setAttribute("aria-pressed", saved);
-  button.setAttribute("aria-label", `Bookmark ${profile.display_name}`);
+  button.setAttribute("aria-label", `Save profile for ${profile.display_name}`);
 }
 
 let data;
@@ -137,7 +138,7 @@ function renderLists() {
   const results = directory(onSite, id("search").value, filters, id("sort").value, state.saved);
   id("results").textContent = `${results.length} ${results.length === 1 ? "profile" : "profiles"}`;
   showCards("directory-grid", results.map(profile => card(profile)),
-    onSite.length ? "No profiles match. Try another search or clear the filters." : "Attendee profiles will appear once they’re approved for the directory.");
+    onSite.length ? "No profiles match. Try another search or clear the filters." : "Attendee profiles will appear as participants opt in to networking.");
   showCards("featured-grid", data.featured.map(profile => card(profile)), "Featured profiles will appear after publication approval.");
   const selections = allProfiles.filter(profile => Object.hasOwn(state.saved, profile.id));
   const visible = selections.filter(profile => matches(profile, id("saved-search").value));
