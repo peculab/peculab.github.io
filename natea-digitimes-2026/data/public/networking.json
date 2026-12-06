@@ -128,7 +128,200 @@
       "available_on_site": false
     }
   ],
-  "attendees": [],
+  "attendees": [
+    {
+      "display_name": "Aaron Chen",
+      "id": "1f284ca1-6d1d-4e00-bce2-516ea538f655",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Anita Chen",
+      "id": "61e9ef80-43ef-4948-87e2-d7b2eb58c009",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Chia Yun Hu",
+      "id": "90545d8a-f228-4f74-a406-701e75389cb5",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "chien-ting li",
+      "id": "7984dc51-ca45-4176-aa52-a952cecbb4eb",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Chris Rudell",
+      "id": "1ed40a37-596d-431d-adb7-d6b6fc013e2e",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Cindy chen",
+      "id": "68b9406d-3c7e-40db-875e-48bbae8ea6ff",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Colin Su",
+      "id": "7b7e9802-e578-4907-b148-9ae1accba2be",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Elaine Harng",
+      "id": "d8429395-c1a3-4eac-9771-13d84cb3bd72",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Escada Chiang",
+      "id": "693df831-e156-4869-8b01-4dd3d52859e3",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Fu-Sen Tsai",
+      "id": "8b0decb6-f2d8-42d0-a68f-abdb34cdec62",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Jackie Cheng",
+      "id": "c15f7dd7-25c2-485a-baff-12422d5e4071",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Jason Tung",
+      "id": "84dd6fff-9edc-4631-9a1a-856f485a4f82",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "JC Chen",
+      "id": "9c78b959-9250-42eb-a6b6-7b78d75bb9d8",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Jiming Sun",
+      "id": "2eb16dba-a099-417f-a87d-4864df181b0d",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Jonathan Chang",
+      "id": "24152371-230f-4326-a109-5894b137652a",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Karl Weaver",
+      "id": "36b4bb89-65b9-4487-a9d3-8606e561dd3b",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Kwun Lin",
+      "id": "297f4ba7-2a18-43a1-8d14-6fbf4e8e5aee",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Kyle Lin",
+      "id": "6573b1ea-1db9-40b0-9e99-962124731890",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Lavender Chang",
+      "id": "d112b315-58e3-48aa-99db-c4aecba2c479",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Mei-Yuh Hwang",
+      "id": "ecd33c32-b700-4522-9dc1-ebcac3dfb330",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Mingxun Wei",
+      "id": "64285060-6f10-40b9-9296-923f91a6cd30",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Nadeem Akhtar",
+      "id": "4374ae82-4480-4732-b150-8ddae1302e34",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Nick Beerman",
+      "id": "6e5f007a-ce01-4d9d-bd53-ff7143eae7ea",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Peter Lin",
+      "id": "b8692604-559b-457a-aaa3-379e90ae004b",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Ronald Chan",
+      "id": "9036bbd4-e450-46d5-b409-028da4c251c7",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Ryan Yu",
+      "id": "869364dd-561c-4111-99cf-cfcd69dbbfe0",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Sajjad Moazeni",
+      "id": "e6a918e8-2aa4-47d7-91d0-574b7736b1c9",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Sandy Fu",
+      "id": "924c14f8-583c-4efb-b6b8-44e5ddc4f6ea",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Shih I Shoung",
+      "id": "476bed66-5f5b-4e2f-9edf-70cb10552929",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Shu Hui Hou",
+      "id": "072628cb-7b40-4a19-82a0-a6d67c70baec",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Ting Yu Lin",
+      "id": "e2b7db18-2a5d-4a20-b88c-54a57e9a06a1",
+      "featured": false,
+      "available_on_site": false
+    },
+    {
+      "display_name": "Vicky Chang",
+      "id": "78e4b38d-9a9b-4ebe-be2d-434ea6d28c95",
+      "featured": false,
+      "available_on_site": false
+    }
+  ],
   "statistics": {
     "confirmed_registrations": 34,
     "roster_records": 52
