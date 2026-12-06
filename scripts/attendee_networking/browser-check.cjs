@@ -60,6 +60,10 @@ async function run() {
     assert.equal(await directory.locator("article").count(), 1);
     await page.locator("#filters").getByLabel(hardware, {exact:true}).check();
     assert.equal(await directory.locator("article").count(), 2);
+    await page.locator("#filters summary").getByText("Expertise", {exact:true}).click();
+    await page.locator("#filters").getByLabel("Integrated circuits", {exact:true}).check();
+    assert.equal(await directory.locator("article").count(), 1);
+    await page.locator("#filters").getByLabel("Integrated circuits", {exact:true}).uncheck();
     await page.locator("#sort").selectOption("organization");
     assert.match(await directory.locator("article").first().textContent(), /Blair Fixture/);
     await directory.getByText("Professional summary").click();

@@ -230,7 +230,10 @@ function initialize(payload) {
   data = payload;
   onSite = data.attendees;
   allProfiles = [...data.featured, ...onSite];
-  for (const [field, label] of Object.entries(facets)) choices(id("filters"), field, label, data.taxonomy[field]);
+  for (const [field, label] of Object.entries(facets)) {
+    const options = field === "expertise_tags" ? distribution(onSite, field).map(([tag]) => tag) : data.taxonomy[field];
+    if (options.length) choices(id("filters"), field, label, options);
+  }
   const topics = [...new Set([...data.taxonomy.industry_categories, ...allProfiles.flatMap(profile => profile.expertise_tags || [])])].sort();
   choices(id("interests"), "interest", "Choose industries and topics", topics, state.interests);
   id("sort").value = [...id("sort").options].some(option => option.value === state.sort) ? state.sort : "display_name";

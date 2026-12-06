@@ -1,5 +1,6 @@
 export const facets = {
   industry_categories: "Industry",
+  expertise_tags: "Expertise",
   career_stage: "Career stage",
   networking_interests: "Networking interests",
 };
