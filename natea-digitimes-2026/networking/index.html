@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover the people and expertise behind the NATEA Seattle DIGITIMES forum.">
+  <title>Networking | NATEA Seattle DIGITIMES 2026</title>
+  <link rel="icon" href="../assets/icons/forum.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/networking.css">
+  <script src="../config.js" defer></script>
+  <script src="../assets/networking.js" type="module"></script>
+</head>
+<body class="networking">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-row">
+  <a class="header-brand" href="../" aria-label="NATEA Seattle forum home"><span class="header-brand-name">NATEA Seattle</span></a>
+  <nav class="forum-nav" aria-label="Event navigation"><a href="../">Event home</a><a aria-current="page" href="./">Networking</a></nav>
+</div></header>
+<main id="main">
+  <section class="dark net-hero"><div class="wrap">
+    <p class="eyebrow">Seattle Technology &amp; Industry Forum 2026</p>
+    <h1>Connect Beyond the Event</h1>
+    <p class="intro">Discover the people, expertise, and opportunities behind the AI, Semiconductors &amp; Global Supply Chains Forum.</p>
+    <p class="intro">Explore professional backgrounds, identify potential collaborators, and build meaningful connections across the Taiwan–Seattle technology ecosystem.</p>
+    <p>Great conversations begin with meaningful connections.</p>
+    <p class="net-facts">Saturday, December 12, 2026 · Bellevue City Hall</p>
+    <div class="actions"><a class="button primary" href="#directory">Explore the directory</a><a class="button outline" href="#saved">My Networking List <span id="saved-count" class="net-count">0</span></a></div>
+  </div></section>
+  <nav class="wrap net-jump" aria-label="Networking sections">
+    <a href="#featured">Featured profiles</a><a href="#directory">Directory</a><a href="#insights">Insights</a><a href="#ecosystem">Ecosystem map</a><a href="#saved">My list</a>
+  </nav>
+  <p id="load" class="wrap" role="status">Loading networking profiles…</p>
+  <noscript><p class="wrap">Enable JavaScript to browse the directory and use the networking tools.</p></noscript>
+  <div id="networking-content" hidden>
+  <section class="section" id="featured"><div class="wrap">
+    <h2>Featured Speaker, Leadership &amp; Event Partners</h2>
+    <div id="featured-grid" class="net-grid"></div>
+  </div></section>
+  <section class="section soft" id="directory"><div class="wrap">
+    <h2>Attendee Directory</h2>
+    <form id="directory-form" class="net-controls" role="search">
+      <label>Search attendees<input id="search" type="search" placeholder="Name, company, title, or expertise"></label>
+      <label>Sort by<select id="sort"><option value="display_name">Name A–Z</option><option value="organization">Organization A–Z</option><option value="industry">Industry Category</option><option value="updated_at">Recently Updated</option><option value="bookmarks">Bookmarked Profiles</option></select></label>
+      <div id="filters" class="net-filter-row"></div>
+      <button class="button outline" type="reset">Clear Filters</button>
+    </form>
+    <p id="results" role="status"></p><div id="directory-grid" class="net-grid"></div>
+    <aside id="recommendations" class="net-aside">
+      <h3>People You May Want to Meet</h3>
+      <p>Choose the industries or topics you’d like to discuss at the forum.</p>
+      <div id="interests"></div><div id="recommendation-grid" class="net-grid"></div>
+    </aside>
+  </div></section>
+  <section class="section" id="insights"><div class="wrap">
+    <h2>Ecosystem Insights</h2><div id="metrics" class="net-metrics"></div>
+    <p class="intro">Distributions describe published attendee profiles. A person may have multiple industries or areas of expertise, so category totals may exceed the profile count.</p>
+    <div id="charts" class="net-grid"></div>
+  </div></section>
+  <section class="section soft" id="ecosystem"><div class="wrap">
+    <h2>Taiwan–Seattle Technology Ecosystem</h2>
+    <p class="intro">Explore shared industries and professional affiliations represented at the forum. Connections indicate categories or affiliations.</p>
+    <div id="map-controls" class="net-actions">
+      <label>Industry<select id="map-industry"><option value="">All industries</option></select></label>
+      <label>Organization<select id="map-organization"><option value="">All organizations</option></select></label>
+      <button class="button outline" id="zoom-in" type="button" aria-label="Zoom in">+</button>
+      <button class="button outline" id="zoom-out" type="button" aria-label="Zoom out">−</button>
+      <button class="button outline" id="reset-map" type="button">Reset View</button>
+    </div>
+    <p id="map-status" role="status"></p>
+    <div id="map" tabindex="0" aria-label="Ecosystem graph. Use arrow keys to pan and plus or minus to zoom." class="net-map"></div>
+  </div></section>
+  <section class="section" id="saved"><div class="wrap">
+    <h2>My Networking List</h2>
+    <p>Bookmarks and private notes are stored in this browser on this device.</p>
+    <div class="net-actions">
+      <label>Search saved profiles<input id="saved-search" type="search" placeholder="Search your list"></label>
+      <button class="button outline" id="copy-list" type="button">Copy list</button>
+      <button class="button outline" id="export-list" type="button">Export list</button>
+      <button class="button outline" id="clear-list" type="button">Clear list</button>
+    </div>
+    <p id="saved-status" role="status"></p><div id="saved-grid" class="net-grid"></div>
+  </div></section>
+  </div>
+</main>
+<footer class="section dark"><div class="wrap"><p>To correct or remove a profile, <a id="profile-contact" href="https://www.linkedin.com/company/natea-seattle">contact NATEA Seattle</a>.</p><a href="../">Return to the event website</a></div></footer>
+<dialog id="profile-dialog" aria-labelledby="profile-title"><form method="dialog"><button class="button outline">Close profile</button></form><div id="profile-detail"></div></dialog>
+</body>
+</html>

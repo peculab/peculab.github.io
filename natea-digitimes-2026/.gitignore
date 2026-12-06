@@ -1,0 +1,7 @@
+# Private networking inputs and organizer outputs
+*.xlsx
+*.xls
+*.csv
+.private/
+.env
+.env.*

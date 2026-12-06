@@ -1,0 +1,50 @@
+.forum-nav,.net-jump,.net-actions,.net-filter-row { display:flex; flex-wrap:wrap; gap:.65rem 1rem; align-items:center; }
+.forum-nav a { font-weight:700; }
+.forum-nav [aria-current] { color:var(--navy); text-decoration-thickness:.18em; }
+.net-hero { padding-block:clamp(3rem,8vw,7rem); background:radial-gradient(ellipse at 86% 30%,#203b5b,var(--navy) 60%); }
+.net-hero .intro { font-size:1.125rem; }
+.net-hero .net-facts { color:#e1c896; margin-top:1.5rem; }
+.net-jump { padding-block:1rem; border-bottom:1px solid var(--border); }
+.net-jump a { font-weight:650; }
+.networking .section { padding-block:clamp(2.5rem,5vw,5rem); }
+.networking h2 { max-width:31ch; }
+.net-grid,.net-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16.5rem),1fr)); gap:1rem; }
+#featured-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
+.net-card,.net-chart,.net-metric,.net-empty,.net-controls,.net-aside { padding:1.25rem; border:1px solid var(--border); border-radius:.65rem; background:#fff; }
+.net-card { display:flex; flex-direction:column; gap:.65rem; }
+.net-card p,.net-card h3,.net-chart h3,.net-empty p { margin:0; }
+.net-card .net-actions { margin-top:auto; padding-top:.5rem; }
+.net-role { color:#705528; font-weight:750; font-size:.86rem; }
+.net-avatar { display:grid; place-items:center; width:3.5rem; height:3.5rem; border-radius:50%; background:#e6eef7; color:#163859; font-weight:800; overflow:hidden; }
+.net-avatar img { width:100%; height:100%; object-fit:cover; }
+.net-tags { display:flex; flex-wrap:wrap; gap:.35rem; }
+.net-tag,.net-count { border-radius:2rem; padding:.15rem .55rem; background:#eaf1f8; color:#163859; font-size:.8rem; font-weight:650; }
+.net-count { margin-left:.45rem; }
+.net-empty { grid-column:1/-1; color:var(--muted); }
+.net-controls { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:1rem; margin-bottom:1rem; }
+.net-controls .net-filter-row { grid-column:1/-1; }
+.net-controls button[type=reset] { justify-self:start; }
+.networking label { display:grid; gap:.2rem; font-weight:650; }
+.networking :is(input[type=search],select,textarea) { color:var(--text); font:inherit; min-height:44px; padding:.45rem .7rem; border:1px solid #8594a8; border-radius:.38rem; background:white; width:100%; }
+.net-filter { padding:.4rem .65rem; border:1px solid var(--border); border-radius:.4rem; }
+.networking summary { cursor:pointer; font-weight:700; }
+.net-filter label { display:flex; gap:.5rem; align-items:baseline; font-weight:500; padding:.35rem 0; }
+.net-aside { margin-top:2rem; }
+.net-aside .net-grid { margin-top:1rem; }
+.net-actions { align-items:end; }
+.net-actions [aria-pressed=true] { background:#dceaf7; }
+.net-metrics { margin-bottom:1rem; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); }
+.net-metric strong { display:block; font-size:1.6rem; line-height:1.2; color:var(--navy); }
+.net-chart ul { padding:0; list-style:none; margin:0; }
+.net-chart li { margin:.65rem 0; }
+.net-chart button { background:none; color:#21578a; font:inherit; text-align:left; cursor:pointer; border:0; padding:0; text-decoration:underline; }
+.net-chart meter { width:100%; display:block; height:.55rem; }
+.net-map { height:clamp(20rem,53vw,34rem); border:1px solid var(--border); background:#fff; border-radius:.65rem; overflow:auto; }
+.net-map svg { display:block; min-width:100%; min-height:100%; }
+.net-map [role=button] { cursor:pointer; }
+.net-map [role=button]:focus-visible rect { stroke:#3679b5; stroke-width:3; }
+#saved-status,#map-status { margin-top:.75rem; }
+#profile-dialog { width:min(36rem,calc(100% - 2rem)); max-height:85vh; padding:1.25rem; border:1px solid var(--border); border-radius:.65rem; }
+#profile-dialog::backdrop { background:#0b172b99; }
+#profile-dialog form { margin-bottom:.75rem; }
+@media(max-width:560px) { .net-controls { grid-template-columns:1fr; } .networking .wrap { width:calc(100% - 2rem); } }

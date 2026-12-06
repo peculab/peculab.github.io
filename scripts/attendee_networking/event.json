@@ -1,0 +1,69 @@
+{
+  "event_id": "natea-digitimes-2026",
+  "event_label": "NATEA Seattle DIGITIMES 2026",
+  "event_name": "AI, Semiconductors & Global Supply Chains",
+  "date": "2026-12-12",
+  "venue": "Bellevue City Hall",
+  "organizer": "NATEA Seattle",
+  "source": {
+    "roster_sheets": [
+      "報到名冊",
+      "現場新增"
+    ],
+    "review_sheets": [
+      "待核對人員"
+    ]
+  },
+  "taxonomy": {
+    "industry_categories": [
+      "Artificial Intelligence & Machine Learning",
+      "Generative AI & AI Agents",
+      "Semiconductors & Hardware",
+      "Cloud Computing & Software Engineering",
+      "Cybersecurity",
+      "Data Science & Analytics",
+      "Satellite Communications & Aerospace",
+      "Telecommunications",
+      "Robotics & Automation",
+      "Supply Chain & Manufacturing",
+      "Photonics & Optical Engineering",
+      "Entrepreneurship & Startups",
+      "Venture Capital & Investment",
+      "Academia & Research",
+      "Education",
+      "Healthcare & Biotechnology",
+      "Business Development",
+      "Product Management",
+      "Finance & Professional Services",
+      "Government & Public Sector",
+      "Community & Nonprofit",
+      "Other / Unclassified"
+    ],
+    "career_stage": [
+      "Executive & Leadership",
+      "Founder & Entrepreneur",
+      "Investor",
+      "Senior Professional",
+      "Professional",
+      "Academic & Researcher",
+      "Graduate Student",
+      "Undergraduate Student",
+      "Early Career",
+      "Retired Professional",
+      "Not Specified"
+    ],
+    "networking_interests": [
+      "Business Partnerships",
+      "Research Collaboration",
+      "Startup Collaboration",
+      "Investment Opportunities",
+      "Career Opportunities",
+      "Mentorship",
+      "Technology Commercialization",
+      "International Collaboration",
+      "Industry Insights",
+      "Community Engagement",
+      "Not Specified"
+    ]
+  }
+}
