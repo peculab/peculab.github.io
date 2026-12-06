@@ -53,7 +53,19 @@
       "Not Specified"
     ]
   },
-  "featured": [],
+  "featured": [
+    {
+      "id": "featured-pecu-tsai",
+      "display_name": "Pecu Tsai",
+      "organization": "NATEA Seattle",
+      "linkedin_url": "https://www.linkedin.com/in/pecutsai/",
+      "event_roles": [
+        "Secretary General & Event Director"
+      ],
+      "featured": true,
+      "available_on_site": false
+    }
+  ],
   "attendees": [],
   "statistics": {
     "confirmed_registrations": 34
