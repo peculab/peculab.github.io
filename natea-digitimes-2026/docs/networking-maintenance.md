@@ -4,13 +4,13 @@ The networking tab runs on GitHub Pages. The static page reads one generated JSO
 
 ## Synchronize registration
 
-Keep an event-specific organizer folder in approved private storage outside any Git worktree. Keep the original workbook there and update the existing roster as registrations change. The event configuration in `scripts/attendee_networking/event.json` names the consolidated roster, on-site additions, and additional review sheets. The summary worksheet is informational. The parser recalculates counts directly from roster rows.
+Keep an event-specific organizer folder in approved private storage outside any Git worktree. Keep the original workbook there and update the existing roster as registrations change. The event configuration in `natea-digitimes-2026/scripts/attendee_networking/event.json` names the consolidated roster, on-site additions, and additional review sheets. The summary worksheet is informational. The parser recalculates counts directly from roster rows.
 
 From the website repository root, using Python 3.10 or later:
 
 ```sh
 python -m pip install openpyxl
-python scripts/attendee_networking/sync_attendees.py --source /private/roster.xlsx --private-dir /private/natea-2026 --review-only
+python natea-digitimes-2026/scripts/attendee_networking/sync_attendees.py --source /private/roster.xlsx --private-dir /private/natea-2026 --review-only
 ```
 
 For CSV, export the consolidated roster using UTF-8 and keep the registration status column. The file can use the original Chinese headers or the English aliases in the script. For a source with order-level rows, include an Order ID to sum distinct purchases. Unkeyed duplicate rows use the maximum reported ticket total and should be reviewed. Unidentified extra tickets remain a private count.
@@ -36,8 +36,8 @@ To preview from the website repository root, run `python -m http.server 8000` an
 Run tests with:
 
 ```sh
-python -m unittest discover -s scripts/attendee_networking
-node --test scripts/attendee_networking/networking.test.mjs
+python -m unittest discover -s natea-digitimes-2026/scripts/attendee_networking
+node --test natea-digitimes-2026/scripts/attendee_networking/networking.test.mjs
 ```
 
 ## Reuse at a future event

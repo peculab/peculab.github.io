@@ -39,3 +39,5 @@ exclude:
   - docs
   - field-notes/local-preview
   - scripts
+  - natea-digitimes-2026/docs
+  - natea-digitimes-2026/scripts

@@ -4,7 +4,7 @@ const http = require("node:http");
 const path = require("node:path");
 
 const { chromium } = require(process.env.NATEA_PLAYWRIGHT || "playwright");
-const root = path.resolve(__dirname, "../..");
+const root = path.resolve(__dirname, "../../..");
 const prefix = "/natea-digitimes-2026/";
 const mime = {".html":"text/html", ".css":"text/css", ".js":"text/javascript", ".mjs":"text/javascript", ".json":"application/json", ".jpg":"image/jpeg", ".png":"image/png", ".svg":"image/svg+xml"};
 const server = http.createServer((request, response) => {

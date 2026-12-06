@@ -12,8 +12,8 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
-ROOT = Path(__file__).resolve().parents[2]
-EVENT = ROOT / "natea-digitimes-2026"
+ROOT = Path(__file__).resolve().parents[3]
+EVENT = Path(__file__).resolve().parents[2]
 CONFIG = Path(__file__).with_name("event.json")
 PUBLIC_FIELDS = (
     "id", "display_name", "full_name", "preferred_name", "name_aliases",

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { directory, distribution, recommend } from "../../natea-digitimes-2026/assets/networking-model.mjs";
+import { directory, distribution, recommend } from "../../assets/networking-model.mjs";
 
 const attendees = [
   {id: "a", display_name: "Zoë Sample", name_aliases: ["測試"], organization: "Alpha", industry_categories: ["AI", "Hardware"], career_stage: "Executive", available_on_site: true},
