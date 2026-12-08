@@ -163,3 +163,20 @@ Local Chromium checks covered 1440, 1024, 768, 375, and 320 px viewports, mobile
 ## Post-event archive
 
 Set the status to `completed`, disable registration, and add an approved `recap` when available. Update the static status, calls to action, copy, and any public recap links so the same URL remains usable as a historical record. Keep any attendee lists in Zeffy. Use an appropriate membership link if enrollment is still active.
+
+## Lucky Draw
+
+Open [the event Lucky Draw](https://peculab.github.io/natea-digitimes-2026/lucky-draw.html) in the speaker's browser. For local preview, serve the repository over HTTP and open `/natea-digitimes-2026/lucky-draw.html`. The CSV requires an HTTP or HTTPS page.
+
+### Organizer setup and event-day operation
+
+1. Edit [`natea-digitimes-2026/data/lucky-draw.csv`](data/lucky-draw.csv) on GitHub. Keep `name` as the first line and add one eligible display name per row. Save as UTF-8, with or without a BOM. A spreadsheet's CSV export will quote a name containing a comma or double quote. Leave email addresses, phone numbers, and all other fields out of the file. If two eligible attendees share a name, use distinct display names they have approved.
+2. Merge or publish the file change to `main` and wait for the GitHub Pages deployment to succeed. The **Refresh Participant List** button fetches the deployed CSV again. Verify the eligible count and Pacific Time load timestamp on the speaker's laptop. The load timestamp is when the browser received the list, so check the deployment separately to confirm the latest revision is live.
+3. On Colley Hwang's laptop, open the direct URL, select **Fullscreen**, and click **DRAW 4 WINNERS** once. The page freezes the loaded roster and reveals all four winners together after three seconds.
+4. If a winner is absent, open **Winner management**, choose the person, and confirm **Replace winner**. Replacements come from the frozen roster. The same tab can recover its winners and replacement history after a reload. **Reset draw** clears that tab's result and fetches the latest deployed list. Copy the final names before resetting or closing the tab.
+
+### Public roster and private alternative
+
+**The CSV on public GitHub Pages is publicly accessible, even when the Lucky Draw page is unlisted.** Anyone with the CSV URL can download it, and names committed to a public repository can remain in Git history after removal. Publish only display names approved for public release. The development file contains only its header. The browser keeps the frozen roster and results in that tab's session storage for result recovery.
+
+For a private roster, host the CSV behind an access-controlled service and serve the draw from that same private origin with an authenticated CSV endpoint. The organizer can update the protected file remotely and grant the speaker access before the event. Keep the roster out of the public repository and GitHub Pages build. This alternative requires private hosting and is described here for future use.
