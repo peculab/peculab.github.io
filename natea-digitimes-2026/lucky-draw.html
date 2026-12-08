@@ -1,0 +1,105 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b172b">
+  <title>Lucky Draw | NATEA Seattle</title>
+  <link rel="icon" href="assets/icons/forum.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="lucky-draw.css">
+  <script src="lucky-draw.js" defer></script>
+</head>
+<body class="soft">
+<main>
+  <header class="draw-header dark hero">
+    <div class="wrap">
+      <img class="draw-logo" src="../assets/bridge-network/natea-seattle-adapted.png"
+           width="2172" height="724" alt="NATEA Seattle">
+      <p class="draw-event">AI, Semiconductors &amp; Global Supply Chains Forum</p>
+      <p class="draw-date"><time datetime="2026-12-12">December 12, 2026</time> &middot; Bellevue City Hall</p>
+    </div>
+  </header>
+
+  <section id="setup" class="wrap draw-setup" aria-labelledby="setup-title">
+    <h1 id="setup-title" tabindex="-1">Lucky Draw Setup</h1>
+    <p>Four signed books from keynote speaker Colley Hwang, President of DIGITIMES.</p>
+    <div class="draw-setup-grid">
+      <div class="card">
+        <label for="names">Attendee names</label>
+        <p id="name-help">Paste names only, one per line. Names are kept in this open page.</p>
+        <textarea id="names" rows="10" autocomplete="off" autocapitalize="off"
+                  spellcheck="false" aria-describedby="name-help setup-note"></textarea>
+        <p id="setup-note" role="status"></p>
+        <button id="start" class="button primary" type="button" disabled>Start presentation</button>
+        <button id="setup-reset" class="button outline" type="button" hidden>Reset draw</button>
+        <noscript><p>Enable JavaScript to run the lucky draw.</p></noscript>
+      </div>
+      <section class="card" aria-labelledby="preview-title">
+        <h2 id="preview-title">Eligible participants</h2>
+        <p id="setup-count" role="status">0 eligible participants</p>
+        <ol id="preview" class="draw-preview" tabindex="0" aria-label="Participant preview"></ol>
+      </section>
+    </div>
+  </section>
+
+  <section id="stage" class="draw-stage dark hero" aria-labelledby="stage-title" hidden>
+    <header class="draw-stage-header">
+      <img class="draw-logo" src="../assets/bridge-network/natea-seattle-adapted.png"
+           width="2172" height="724" alt="NATEA Seattle">
+      <p class="draw-event">AI, Semiconductors &amp; Global Supply Chains Forum</p>
+    </header>
+    <div class="draw-stage-content">
+      <h1 id="stage-title" tabindex="-1">LUCKY DRAW</h1>
+      <p class="draw-prize">Four Signed Books &middot; Four Lucky Winners</p>
+      <p id="stage-count" class="draw-count"></p>
+      <div id="draw-action">
+        <button id="draw" class="button primary draw-button" type="button">DRAW 4 WINNERS</button>
+      </div>
+      <div id="suspense" class="draw-suspense" role="status" hidden>
+        <span class="draw-pulse" aria-hidden="true"></span>
+        Selecting four winners&hellip;
+      </div>
+      <section id="results" aria-labelledby="results-title" hidden>
+        <h2 id="results-title" tabindex="-1">Congratulations to Our Lucky Winners!</h2>
+        <ul id="winners" class="draw-winners"></ul>
+      </section>
+    </div>
+    <footer class="draw-stage-footer">
+      <p id="stage-note" role="status"></p>
+      <div class="draw-stage-buttons">
+        <button id="back" class="button outline draw-back" type="button">Return to setup</button>
+        <button id="manage" class="button outline" type="button" hidden>Winner management</button>
+        <button id="fullscreen" class="button outline" type="button">Fullscreen</button>
+      </div>
+    </footer>
+    <div id="confetti" class="draw-confetti" aria-hidden="true"></div>
+    <dialog id="organizer" class="card draw-dialog" aria-labelledby="organizer-title">
+      <h2 id="organizer-title">Winner Management</h2>
+      <label for="replacement-slot">Winner to replace</label>
+      <select id="replacement-slot"></select>
+      <button id="replace" class="button outline" type="button">Replace selected winner</button>
+      <p id="organizer-note" role="status"></p>
+      <textarea id="copy-fallback" rows="4" readonly aria-label="Winning names to copy" hidden></textarea>
+      <div class="actions">
+        <button id="copy" class="button primary" type="button">Copy winning names</button>
+        <button id="reset" class="button outline" type="button">Reset draw</button>
+        <button id="organizer-back" class="button outline" type="button">Return to setup</button>
+      </div>
+      <form method="dialog"><button class="button outline" type="submit">Close</button></form>
+    </dialog>
+  </section>
+</main>
+<dialog id="confirmation" class="card draw-dialog" aria-labelledby="confirmation-title">
+  <form method="dialog">
+    <h2 id="confirmation-title">Confirm change</h2>
+    <p id="confirmation-text"></p>
+    <div class="actions">
+      <button class="button outline" value="cancel" autofocus>Cancel</button>
+      <button id="confirm-action" class="button primary" value="confirm">Confirm</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
