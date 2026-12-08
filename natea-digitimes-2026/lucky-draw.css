@@ -1,5 +1,3 @@
-.draw-header { padding-block: 1.25rem; }
-main:has(.draw-stage:not([hidden])) > .draw-header { display: none; }
 .draw-logo {
   width: clamp(8rem, 13vw, 12rem);
   height: auto;
@@ -9,10 +7,8 @@ main:has(.draw-stage:not([hidden])) > .draw-header { display: none; }
 }
 .draw-event { margin: .65rem 0 .1rem; font-weight: 700; text-wrap: balance; }
 .draw-date { margin: 0; color: var(--gold); }
-.draw-setup { padding-block: clamp(1.75rem, 5vw, 4rem); }
-.draw-setup-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; }
-.draw-setup label, .draw-dialog label { display: block; font-weight: 750; }
-.draw-setup textarea, .draw-dialog textarea, .draw-dialog select {
+.draw-dialog label { display: block; font-weight: 750; }
+.draw-dialog textarea, .draw-dialog select {
   display: block;
   width: 100%;
   margin-block: .5rem;
@@ -21,11 +17,8 @@ main:has(.draw-stage:not([hidden])) > .draw-header { display: none; }
   border-radius: .38rem;
   font: inherit;
 }
-.draw-setup textarea { resize: vertical; }
-.draw-setup h2, .draw-dialog h2 { font-size: 1.45rem; }
-.draw-preview { max-height: 19rem; overflow: auto; margin: 0; padding-inline-start: 1.75rem; }
-.draw-preview:empty { display: none; }
-.draw-setup button:disabled, .draw-stage button:disabled { opacity: .55; cursor: default; }
+.draw-dialog h2 { font-size: 1.45rem; }
+.draw-stage button:disabled { opacity: .55; cursor: default; }
 
 .draw-stage {
   position: relative;
@@ -46,8 +39,8 @@ main:has(.draw-stage:not([hidden])) > .draw-header { display: none; }
 .draw-button { padding: .75em 1.55em; font-size: clamp(1.2rem, 3.6vmin, 2.75rem); }
 .draw-stage-footer { display: flex; flex-wrap: wrap; justify-content: end; align-items: center; gap: .5rem 1rem; }
 .draw-stage-footer p { margin: 0; }
+.draw-load-status { margin-inline-end: auto; text-align: start; color: #d4e0ed; font-size: .875rem; }
 .draw-stage-buttons { display: flex; flex-wrap: wrap; justify-content: end; gap: .5rem; }
-.draw-stage:fullscreen .draw-back { display: none; }
 .draw-stage-footer .button { font-size: .875rem; }
 .draw-suspense { display: inline-flex; align-items: center; gap: .8rem; font-size: clamp(1rem, 3vmin, 2rem); }
 .draw-pulse {
@@ -90,8 +83,10 @@ main:has(.draw-stage:not([hidden])) > .draw-header { display: none; }
   font-size: clamp(1.25rem, 5.1vmin, 4rem);
   font-weight: 800;
   line-height: 1.15;
-  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
+.draw-winners .long-name { font-size: clamp(1.15rem, 3.6vmin, 2.9rem); }
 .draw-dialog { width: min(33rem, calc(100% - 2rem)); color: var(--text); text-align: left; }
 .draw-dialog::backdrop { background: #050c18b8; }
 .draw-stage .draw-dialog :focus-visible { outline-color: var(--technology-blue); }
@@ -110,9 +105,6 @@ main:has(.draw-stage:not([hidden])) > .draw-header { display: none; }
   0% { transform: translateY(0) rotate(0); opacity: 0; }
   12% { opacity: .85; }
   100% { transform: translate(var(--drift), 102vh) rotate(520deg); opacity: 0; }
-}
-@media (max-width: 42rem) {
-  .draw-setup-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .draw-pulse, .draw-confetti i { animation: none; }

@@ -1,10 +1,8 @@
-﻿"use strict";
+"use strict";
 
 const byId = id => document.getElementById(id);
-const setup = byId("setup");
 const stage = byId("stage");
-const names = byId("names");
-const start = byId("start");
+const refresh = byId("refresh");
 const draw = byId("draw");
 const suspense = byId("suspense");
 const results = byId("results");
@@ -18,10 +16,17 @@ const confirmation = byId("confirmation");
 const copyFallback = byId("copy-fallback");
 const winnerCount = 4;
 
+const storageKey = "natea-seattle-2026-lucky-draw-v1";
+const loadTimeFormat = new Intl.DateTimeFormat("en-US", {
+  month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit",
+  timeZone: "America/Los_Angeles", timeZoneName: "short"
+});
+
 let participants = [];
-let winners = [];
+let loadedAt = 0;
+let loading = false;
+let drawState = null;
 let drawing = false;
-const disqualified = new Set();
 
 function countLabel(count) {
   return count === 1 ? "1 eligible participant" : count + " eligible participants";
@@ -32,35 +37,96 @@ function nameItems(list) {
     const item = document.createElement("li");
     item.textContent = name;
     item.dir = "auto";
+    item.classList.toggle("long-name", [...name].length > 40);
     return item;
   });
 }
 
-function updateSetup() {
+// Each physical row contains one name. Quoted fields may contain commas and escaped quotes.
+function parseParticipants(csv) {
+  const rows = csv.replace(/^\uFEFF/, "").split(/\r\n?|\n/);
+  if (rows.shift().trim() !== "name") throw new Error("The CSV must start with the name header.");
+
   const unique = new Map();
-  let skipped = false;
-  for (const line of names.value.split(/\r\n?|\n/)) {
-    const name = line.trim();
+  let duplicates = 0;
+  let skipped = 0;
+  for (const [index, row] of rows.entries()) {
+    const field = row.trim();
+    if (!field) continue;
+    const quoted = /^"((?:[^"]|"")*)"$/.exec(field);
+    if (!quoted && /[",]/.test(field)) {
+      throw new Error("CSV row " + (index + 2) + " must contain one correctly formatted name.");
+    }
+    const name = (quoted ? quoted[1].replace(/""/g, '"') : field).trim();
     if (!name) continue;
-    if (name.includes("@")) {
-      skipped = true;
+    const normalized = name.normalize("NFKC");
+    if (normalized.includes("@") || (normalized.match(/\p{Decimal_Number}/gu) || []).length >= 7) {
+      skipped++;
       continue;
     }
-    const key = name.normalize("NFC").toLowerCase();
-    if (!unique.has(key)) unique.set(key, name);
+    const key = normalized.toLowerCase();
+    if (unique.has(key)) duplicates++;
+    else unique.set(key, name);
   }
-  participants = [...unique.values()];
-  byId("preview").replaceChildren(...nameItems(participants));
-  byId("setup-count").textContent = countLabel(participants.length);
-  const notes = [];
-  if (skipped) notes.push("Lines containing @ were skipped. Enter names only.");
-  if (participants.length < winnerCount) notes.push("At least four unique names are required.");
-  if (winners.length) notes.push("Reset the draw to edit the participant list.");
-  byId("setup-note").textContent = notes.join(" ");
-  names.readOnly = winners.length > 0;
-  byId("setup-reset").hidden = !winners.length;
-  start.disabled = participants.length < winnerCount;
-  start.textContent = winners.length ? "Resume presentation" : "Start presentation";
+  return { names: [...unique.values()], duplicates, skipped };
+}
+
+function loadSummary(time) {
+  return "List loaded at " + loadTimeFormat.format(time) + ".";
+}
+
+async function loadParticipants() {
+  if (loading || drawState) return;
+  loading = true;
+  participants = [];
+  loadedAt = 0;
+  stageNote.textContent = "";
+  byId("load-note").textContent = "";
+  renderStage();
+  try {
+    const url = new URL("data/lucky-draw.csv", document.baseURI);
+    url.searchParams.set("t", String(Date.now()));
+    const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw new Error("Participant list unavailable (HTTP " + response.status + ").");
+    const csv = new TextDecoder("utf-8", { fatal: true }).decode(await response.arrayBuffer());
+    const list = parseParticipants(csv);
+    participants = list.names;
+    loadedAt = Date.now();
+    byId("load-note").textContent = loadSummary(loadedAt);
+    const notes = [];
+    if (list.duplicates) notes.push("Duplicate rows removed: " + list.duplicates + ".");
+    if (list.skipped) notes.push("Rows with possible contact information skipped: " + list.skipped + ".");
+    if (participants.length < winnerCount) notes.push("At least four unique names are required.");
+    stageNote.textContent = notes.join(" ");
+  } catch (error) {
+    stageNote.textContent = error instanceof TypeError
+      ? "Could not read the participant list. Check the connection and UTF-8 CSV, then refresh the list."
+      : error.message + " Refresh the participant list to try again.";
+  } finally {
+    loading = false;
+    renderStage();
+  }
+}
+
+function saveDraw(state) {
+  sessionStorage.setItem(storageKey, JSON.stringify(state));
+  drawState = state;
+}
+
+function restoreDraw() {
+  try {
+    const state = JSON.parse(sessionStorage.getItem(storageKey));
+    if (!state || !Array.isArray(state.participants) || !Array.isArray(state.disqualified) ||
+        !Array.isArray(state.winners) || state.winners.length !== winnerCount ||
+        !Number.isFinite(state.loadedAt) || !Number.isFinite(state.revealAt)) return false;
+    drawState = state;
+    byId("load-note").textContent = loadSummary(state.loadedAt);
+    if (state.revealAt > Date.now()) scheduleReveal();
+    else renderStage();
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 // Reject the incomplete range so each index has the same probability.
@@ -75,15 +141,17 @@ function randomIndex(size) {
 }
 
 function renderStage() {
-  const complete = winners.length === winnerCount;
-  byId("stage-count").textContent = countLabel(participants.length - disqualified.size);
-  draw.disabled = drawing || complete || participants.length < winnerCount;
-  byId("draw-action").hidden = drawing || complete;
+  const complete = drawState && !drawing;
+  byId("stage-count").textContent = loading ? "Loading participant list\u2026" :
+    countLabel(drawState ? drawState.participants.length - drawState.disqualified.length : participants.length);
+  draw.disabled = loading || Boolean(drawState) || participants.length < winnerCount;
+  refresh.disabled = loading;
+  refresh.hidden = Boolean(drawState);
+  byId("draw-action").hidden = Boolean(drawState);
   suspense.hidden = !drawing;
   results.hidden = !complete;
-  byId("winners").replaceChildren(...nameItems(winners));
+  byId("winners").replaceChildren(...nameItems(complete ? drawState.winners : []));
   byId("manage").hidden = !complete;
-  byId("back").hidden = drawing || complete;
 }
 
 function celebrate() {
@@ -102,11 +170,11 @@ function celebrate() {
 }
 
 function availableReplacements() {
-  return participants.filter(name => !winners.includes(name) && !disqualified.has(name));
+  return drawState.participants.filter(name => !drawState.winners.includes(name) && !drawState.disqualified.includes(name));
 }
 
 function updateOrganizer() {
-  slot.replaceChildren(...winners.map((name, index) => new Option(name, index)));
+  slot.replaceChildren(...drawState.winners.map((name, index) => new Option(name, index)));
   const hasReplacement = availableReplacements().length > 0;
   slot.disabled = replace.disabled = !hasReplacement;
   organizerNote.textContent = hasReplacement ? "" : "No eligible replacement is available.";
@@ -114,8 +182,6 @@ function updateOrganizer() {
 }
 
 function confirmChange(message, action) {
-  // Keep the confirmation inside the fullscreen element when presenting.
-  (stage.hidden ? document.body : stage).append(confirmation);
   byId("confirmation-text").textContent = message;
   byId("confirm-action").textContent = action;
   confirmation.returnValue = "cancel";
@@ -127,40 +193,39 @@ function confirmChange(message, action) {
   });
 }
 
-async function returnToSetup() {
-  if (organizer.open) organizer.close();
-  if (document.fullscreenElement === stage) await document.exitFullscreen();
-  updateSetup();
-  stage.hidden = true;
-  setup.hidden = false;
-  byId("setup-title").focus();
-}
-
 async function resetDraw() {
   const confirmed = await confirmChange(
-    "Clear all winners and disqualifications? The participant list will be kept.",
+    "Clear all winners and disqualifications and reload the participant list?",
     "Reset draw"
   );
   if (!confirmed) return;
-  winners = [];
-  disqualified.clear();
+  try {
+    sessionStorage.removeItem(storageKey);
+  } catch {
+    organizerNote.textContent = "Could not clear the saved draw in this tab.";
+    return;
+  }
+  drawState = null;
+  organizer.close();
   byId("confetti").replaceChildren();
-  renderStage();
-  await returnToSetup();
+  byId("stage-title").focus();
+  await loadParticipants();
 }
 
-names.addEventListener("input", updateSetup);
-start.addEventListener("click", () => {
-  if (participants.length < winnerCount) return;
+function scheduleReveal() {
+  drawing = true;
   renderStage();
-  setup.hidden = true;
-  stage.hidden = false;
-  stageNote.textContent = "";
-  byId("stage-title").focus();
-});
+  setTimeout(() => {
+    drawing = false;
+    renderStage();
+    byId("results-title").focus();
+    celebrate();
+  }, Math.max(0, drawState.revealAt - Date.now()));
+}
 
+refresh.addEventListener("click", loadParticipants);
 draw.addEventListener("click", () => {
-  if (drawing || winners.length || participants.length < winnerCount) return;
+  if (drawState || loading || participants.length < winnerCount) return;
   const pool = [...participants];
   const selected = [];
   try {
@@ -171,17 +236,17 @@ draw.addEventListener("click", () => {
     stageNote.textContent = "Secure random selection is unavailable in this browser.";
     return;
   }
-  drawing = true;
+  try {
+    saveDraw({
+      participants, loadedAt, winners: selected, disqualified: [], revealAt: Date.now() + 3000
+    });
+  } catch {
+    stageNote.textContent = "This tab could not save results. Enable browser storage before drawing.";
+    return;
+  }
   stageNote.textContent = "";
-  renderStage();
   byId("stage-title").focus();
-  setTimeout(() => {
-    winners = selected;
-    drawing = false;
-    renderStage();
-    byId("results-title").focus();
-    celebrate();
-  }, 3000);
+  scheduleReveal();
 });
 
 byId("manage").addEventListener("click", () => {
@@ -191,24 +256,30 @@ byId("manage").addEventListener("click", () => {
 
 replace.addEventListener("click", async () => {
   const index = Number(slot.value);
-  const absent = winners[index];
+  const absent = drawState.winners[index];
   const pool = availableReplacements();
   if (!pool.length || !absent) return;
   if (!await confirmChange("Replace " + absent + " and exclude them from this draw?", "Replace winner")) return;
+  const winners = [...drawState.winners];
   try {
     winners[index] = pool[randomIndex(pool.length)];
   } catch {
     organizerNote.textContent = "Secure random selection is unavailable in this browser.";
     return;
   }
-  disqualified.add(absent);
+  try {
+    saveDraw({ ...drawState, winners, disqualified: [...drawState.disqualified, absent] });
+  } catch {
+    organizerNote.textContent = "Could not save the replacement in this tab.";
+    return;
+  }
   renderStage();
   updateOrganizer();
   organizerNote.textContent = "Winner replaced. " + (availableReplacements().length ? "" : "No eligible replacement remains.");
 });
 
 byId("copy").addEventListener("click", async () => {
-  const winningNames = winners.join("\n");
+  const winningNames = drawState.winners.join("\n");
   try {
     await navigator.clipboard.writeText(winningNames);
     organizerNote.textContent = "Winning names copied.";
@@ -221,16 +292,12 @@ byId("copy").addEventListener("click", async () => {
   }
 });
 
-byId("back").addEventListener("click", returnToSetup);
-byId("organizer-back").addEventListener("click", returnToSetup);
 byId("reset").addEventListener("click", resetDraw);
-byId("setup-reset").addEventListener("click", resetDraw);
 fullscreen.hidden = !document.fullscreenEnabled;
 fullscreen.addEventListener("click", async () => {
   try {
     if (document.fullscreenElement === stage) await document.exitFullscreen();
     else await stage.requestFullscreen();
-    stageNote.textContent = "";
   } catch {
     stageNote.textContent = "Fullscreen is unavailable in this browser or window.";
   }
@@ -239,4 +306,4 @@ document.addEventListener("fullscreenchange", () => {
   fullscreen.textContent = document.fullscreenElement === stage ? "Exit fullscreen" : "Fullscreen";
 });
 
-updateSetup();
+if (!restoreDraw()) loadParticipants();
