@@ -1,0 +1,119 @@
+﻿.draw-header { padding-block: 1.25rem; }
+.draw-logo {
+  width: clamp(8rem, 13vw, 12rem);
+  height: auto;
+  padding: .35rem .65rem;
+  background: var(--white);
+  border-radius: .38rem;
+}
+.draw-event { margin: .65rem 0 .1rem; font-weight: 700; text-wrap: balance; }
+.draw-date { margin: 0; color: var(--gold); }
+.draw-setup { padding-block: clamp(1.75rem, 5vw, 4rem); }
+.draw-setup-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; }
+.draw-setup label, .draw-dialog label { display: block; font-weight: 750; }
+.draw-setup textarea, .draw-dialog textarea, .draw-dialog select {
+  display: block;
+  width: 100%;
+  margin-block: .5rem;
+  padding: .65rem;
+  border: 1px solid #8594a8;
+  border-radius: .38rem;
+  font: inherit;
+}
+.draw-setup textarea { resize: vertical; }
+.draw-setup h2, .draw-dialog h2 { font-size: 1.45rem; }
+.draw-preview { max-height: 19rem; overflow: auto; margin: 0; padding-inline-start: 1.75rem; }
+.draw-preview:empty { display: none; }
+.draw-setup button:disabled, .draw-stage button:disabled { opacity: .55; cursor: default; }
+
+.draw-stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  padding: clamp(1rem, 3vmin, 2.5rem) clamp(1rem, 5vw, 5rem);
+  isolation: isolate;
+  text-align: center;
+}
+.draw-stage:fullscreen { overflow: auto; }
+.draw-stage .draw-logo { margin-inline: auto; }
+.draw-stage .draw-event { font-size: clamp(1rem, 2.5vmin, 1.8rem); }
+.draw-stage-content { align-self: center; padding-block: 1.2rem; }
+.draw-stage h1 { margin: 0; font-size: clamp(2.65rem, 10vmin, 8rem); font-weight: 850; }
+.draw-prize { margin: .35rem 0; color: var(--gold); font-size: clamp(1.15rem, 4vmin, 3rem); font-weight: 700; }
+.draw-count { margin-block: .35rem 1.2rem; color: #d4e0ed; font-size: clamp(1rem, 2.4vmin, 1.65rem); }
+.draw-button { padding: .75em 1.55em; font-size: clamp(1.2rem, 3.6vmin, 2.75rem); }
+.draw-stage-footer { display: flex; flex-wrap: wrap; justify-content: end; align-items: center; gap: .5rem 1rem; }
+.draw-stage-footer p { margin: 0; }
+.draw-stage-buttons { display: flex; flex-wrap: wrap; justify-content: end; gap: .5rem; }
+.draw-stage:fullscreen .draw-back { display: none; }
+.draw-stage-footer .button { font-size: .875rem; }
+.draw-suspense { display: inline-flex; align-items: center; gap: .8rem; font-size: clamp(1rem, 3vmin, 2rem); }
+.draw-pulse {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: draw-pulse .85s ease-in-out infinite alternate;
+}
+@keyframes draw-pulse {
+  from { transform: scale(.65); opacity: .5; }
+  to { transform: scale(1.15); box-shadow: 0 0 1.1em var(--gold); }
+}
+.draw-stage:has(#results:not([hidden])) h1 { font-size: clamp(2.15rem, 6.5vmin, 5.5rem); }
+.draw-stage:has(#results:not([hidden])) .draw-prize { font-size: clamp(1.05rem, 3vmin, 2.3rem); }
+.draw-stage h2 {
+  max-width: none;
+  color: #f3d098;
+  font-size: clamp(1.4rem, 4vmin, 3rem);
+  text-wrap: balance;
+}
+.draw-winners {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.65rem, 1.8vmin, 1.5rem);
+  width: min(100%, 68rem);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.draw-winners li {
+  display: grid;
+  place-items: center;
+  min-height: clamp(4.5rem, 13vmin, 10rem);
+  padding: .4em;
+  border: 1px solid var(--gold-dark);
+  border-radius: .75rem;
+  background: var(--navy-light);
+  color: var(--white);
+  font-size: clamp(1.25rem, 5.1vmin, 4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: pre-wrap;
+}
+.draw-dialog { width: min(33rem, calc(100% - 2rem)); color: var(--text); text-align: left; }
+.draw-dialog::backdrop { background: #050c18b8; }
+.draw-stage .draw-dialog :focus-visible { outline-color: var(--technology-blue); }
+.draw-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.draw-confetti i {
+  position: absolute;
+  top: -1rem;
+  left: var(--left);
+  width: var(--size);
+  height: calc(var(--size) * 1.65);
+  background: var(--gold);
+  animation: draw-fall 1.9s var(--delay) ease-in both;
+}
+.draw-confetti i:nth-child(even) { background: #f3d098; }
+@keyframes draw-fall {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  12% { opacity: .85; }
+  100% { transform: translate(var(--drift), 102vh) rotate(520deg); opacity: 0; }
+}
+@media (max-width: 42rem) {
+  .draw-setup-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .draw-pulse, .draw-confetti i { animation: none; }
+  .draw-confetti { display: none; }
+}
