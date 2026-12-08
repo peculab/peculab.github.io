@@ -1,4 +1,5 @@
-﻿.draw-header { padding-block: 1.25rem; }
+.draw-header { padding-block: 1.25rem; }
+main:has(.draw-stage:not([hidden])) > .draw-header { display: none; }
 .draw-logo {
   width: clamp(8rem, 13vw, 12rem);
   height: auto;
