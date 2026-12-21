@@ -8,7 +8,7 @@ if (/taiwan-seattle-bridge\.html$/.test(location.pathname)) {
 
 // A profile link opens its group before scrolling to the selected person.
 function revealProfile() {
-  const feature = document.getElementById(location.hash.slice(1))?.closest('details.feature');
+  const feature = document.getElementById(location.hash.slice(1))?.closest('details.fold27');
   if (feature) feature.open = true;
   if (!/bridge-network\.html$/.test(location.pathname) || !location.hash) return;
   const person = document.getElementById(location.hash.slice(1));
