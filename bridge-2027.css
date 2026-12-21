@@ -107,3 +107,7 @@
 .partner-grid .partner-ceo{grid-column:1/-1}
 .partner-grid h3{font-size:18px;margin:3px 0}
 }
+
+.partner-ceo .ceo-photo img.portrait-huang{transform:none}
+.partner-ceo .ceo-photo img.portrait-hung{object-position:8% 0;transform:scale(1.85)}
+@media(min-width:821px){.partner-grid .partner-ceo{flex:1;align-items:flex-start}}
