@@ -41,3 +41,23 @@
 #winter-2027 li{font-size:14px}
 }
 .winter p a{color:#b6f5cd}
+
+.winter-nav a[aria-current]{border-bottom:3px solid #178164}
+.overview{padding:54px 0}
+.overview h1{font-size:clamp(34px,5vw,62px)}
+.overview .split{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch;margin-top:32px}
+.overview .split a{display:flex;flex-direction:column;background:#e2f2ff;color:#15375b;border-radius:16px;padding:28px;text-decoration:none;font-weight:400}
+.overview .split a+a{background:#fff2d8;color:#62370e}
+.overview .split a:hover,.roster a:hover{outline:3px solid #50b99c}
+.overview b,.roster small{font-size:13px;letter-spacing:.06em}
+.overview strong{margin-top:auto}
+.season-body,.summer-banner{padding-block:42px}
+.summer-banner{background:#fff2d8}
+.summer-banner h1{color:#62370e;font-size:clamp(30px,4vw,52px)}
+.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px;margin:24px 0}
+.roster a{display:flex;align-items:center;gap:16px;padding:18px;background:#f0f7f4;border-radius:14px;font-size:14px;font-weight:400;text-decoration:none;line-height:1.45;color:#34534c;overflow-wrap:anywhere}
+.roster strong{display:block;font-size:18px;color:#113b32;margin:4px 0}
+.roster img{width:74px;height:74px;object-fit:cover;border-radius:50%;flex:none}
+.feature summary{cursor:pointer;padding:22px 0;font-size:19px;color:#006957;font-weight:bold}
+.feature .mentor-spotlight{width:100%}
+@media(max-width:780px){.overview .split{grid-template-columns:100%}.overview .split a{padding:20px}}
