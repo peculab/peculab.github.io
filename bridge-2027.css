@@ -111,3 +111,22 @@
 .partner-ceo .ceo-photo img.portrait-huang{transform:none}
 .partner-ceo .ceo-photo img.portrait-hung{object-position:8% 0;transform:scale(1.85)}
 @media(min-width:821px){.partner-grid .partner-ceo{flex:1;align-items:flex-start}}
+
+/* Bridge overview and chapter navigation */
+.clean-header:has(.bridge-pair) > .clean-container { flex-wrap:wrap; gap:8px 24px; padding-block:10px }
+.bridge-pair { display:flex; align-items:center; gap:clamp(6px,1vw,16px); color:#66837c; font-size:22px }
+.bridge-pair .clean-brand { font-size:clamp(11px,1.4vw,17px); gap:6px; text-decoration:none }
+.bridge-pair .clean-brand img { width:clamp(28px,4vw,46px); height:auto }
+.bridge-pair .chapter-logo { display:block; width:clamp(116px,16vw,190px); height:auto }
+.bridge-pair a:hover { outline:2px solid #50b99c; outline-offset:3px }
+#organizers .bridge-pair { margin-top:32px }
+#organizers .bridge-pair + h2 { margin-top:12px }
+.chapter-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-bottom:20px }
+#organizers .chapter-links a { display:grid; gap:6px; padding:18px 22px; border:1px solid #c9dfd9; border-radius:14px; background:#f4faf8; color:#183e36; text-decoration:none }
+.chapter-links small { font-size:14px; color:#35665c }
+.chapter-links strong { font-size:clamp(18px,2vw,24px); text-decoration:underline; text-underline-offset:4px }
+#organizers .chapter-links a:is(:hover,:focus-visible) { background:#e1f4ef; border-color:#178164 }
+@media(max-width:780px){
+  .chapter-links { grid-template-columns:1fr }
+  .bridge-pair .chapter-logo { width:min(42vw,168px) }
+}
