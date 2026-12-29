@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Your Child Teach a Sandwich to Turn Left?</title>
+<meta name="description" content="Try a free robot puzzle for ages 5–8. In Kirkland, take home a coding kit and join a 50-minute workshop for $150.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PecuLab • Kirkland, WA">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://peculab.github.io/gigo/sammy.html">
+<meta property="og:title" content="Can Your Child Teach a Sandwich to Turn Left?">
+<meta property="og:description" content="Try a free robot puzzle for ages 5–8. In Kirkland, take home a coding kit and join a 50-minute workshop for $150.">
+<meta property="og:image" content="https://peculab.github.io/gigo/assets/sammy-robot.jpg">
+<meta property="og:image:secure_url" content="https://peculab.github.io/gigo/assets/sammy-robot.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:alt" content="Sammy, a smiling sandwich robot with purple arms and wheels.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can Your Child Teach a Sandwich to Turn Left?">
+<meta name="twitter:description" content="Try a free robot puzzle for ages 5–8. In Kirkland, take home a coding kit and join a 50-minute workshop for $150.">
+<meta name="twitter:image" content="https://peculab.github.io/gigo/assets/sammy-robot.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ee;color:#153e39;font:18px/1.5 system-ui,sans-serif}main,nav{width:min(1050px,92%);margin:auto}nav,footer,.offer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav{padding:24px 0;font-weight:800}a{color:#126654;text-underline-offset:4px}nav a:first-child{font-size:24px;text-decoration:none;letter-spacing:-1px}.quiz{display:grid;grid-template-columns:45% 55%;background:white;border-radius:30px;overflow:hidden;align-items:center}img{width:100%;height:auto;display:block}.copy{padding:34px 7% 24px 4%}small{font-weight:800;letter-spacing:1.5px;color:#126654;font-size:13px}h1{font-size:clamp(35px,4vw,54px);line-height:1.05;letter-spacing:-.05em;margin:15px 0}h1 em{color:#8039a2;font-style:normal}button,.cta{display:inline-block;border:none;border-radius:14px;font:inherit;font-weight:750;text-decoration:none;padding:13px 19px;cursor:pointer;background:#126654;color:white}button:hover,.cta:hover{background:#8042a0}button[aria-pressed=true]{background:#ffd16b;color:#173e36}.choices{display:flex;gap:10px}.choices button{flex:1}#result{min-height:3em;font-size:16px;margin:12px 0;color:#65408b;font-weight:650}.offer{padding:26px 4%;background:#ffdf8f;border-radius:24px;margin-top:18px}.offer b{font-size:clamp(21px,3vw,30px);letter-spacing:-.04em}.offer p{margin:5px 0;font-size:16px}footer{font-size:14px;padding:22px 0 36px}
+@media(max-width:740px){nav{padding:10px 0;font-size:14px}.quiz{display:flex;flex-direction:column}.copy{padding:0 6% 15px}img{width:185px;margin:-8px auto -10px}.choices button{font-size:16px;padding:12px 6px}.offer{padding:20px}h1{margin:8px 0}p{margin:12px 0}}
+</style></head><body><nav><a href="./?lang=en">PecuLab</a><a href="./?lang=zh">中文課程介紹</a></nav>
+<main><section class="quiz"><img src="assets/sammy-robot.jpg" width="1000" height="1000" alt="Sammy the sandwich robot facing you"><div class="copy"><small>KIRKLAND, WA · AGES 5–8</small><h1>Can your child teach a <em>sandwich</em> to turn left?</h1>
+<p>Sammy is facing you. If Sammy turns left, which way will Sammy face on your screen?</p>
+<div class="choices"><button id="left">← My left</button><button id="right">My right →</button></div>
+<p id="result" aria-live="polite">Try it together. Let your child be the robot!</p>
+<a href="./?lang=en#game">Play all 10 free robot challenges →</a></div></section>
+<section class="offer"><div><b>Take home Sammy + a 50-minute class · $150</b><p>Practice screen-free coding with real cards and a robot.</p><p>Kit only $135 · Class only $25 · Save $10 together</p></div><a class="cta" href="./?lang=en#pricing">See kit &amp; class options →</a></section>
+<footer><a href="./?lang=en">Explore the full program</a><span>Product photo from Thames &amp; Kosmos</span></footer></main>
+<script>
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{
+for(const c of document.querySelectorAll('button'))c.setAttribute('aria-pressed',String(b===c))
+document.querySelector('#result').textContent=b.id==='right'?'You got it! When you face each other, Sammy’s left is your right.':'Stand face to face. Ask your partner to turn left. Which way did they turn from your view? Try again!'
+}
+</script></body></html>
