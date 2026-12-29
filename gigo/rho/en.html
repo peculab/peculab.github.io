@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project RHO • Robot Math Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f3;color:#193e40;font:16px/1.55 "PingFang TC","Microsoft JhengHei",sans-serif}header{background:white;border-bottom:1px solid #dce5de}nav,main{width:min(1140px,93%);margin:auto}nav,.row,.tools,.brand,.cards,.foot{display:flex;align-items:center;gap:12px}nav{height:76px}.brand{font:bold 23px Arial;letter-spacing:-.7px}.brand b{color:#008574}.tools{margin-left:auto}button{cursor:pointer;color:inherit;background:white;border:1px solid #d6e1db;border-radius:13px;font:inherit;font-weight:700;padding:10px 16px;transition:.16s}button:hover:enabled{transform:translateY(-2px);box-shadow:0 3px 8px #183e401a}button:disabled{opacity:.44;cursor:default}svg{vertical-align:middle}button svg{width:21px;margin-right:7px}main{padding:32px 0}.row{justify-content:space-between}small,.eyebrow{font-size:14px;color:#547272;font-weight:600}.eyebrow{color:#087d6e;letter-spacing:1px}h1{font-size:clamp(26px,3vw,36px);margin:5px 0;line-height:1.4}p{margin:0;color:#50686a}#task{font-size:18px}.layout{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;margin:25px 0}.panel{border:1px solid #dae5dc;border-radius:24px;background:white;overflow:hidden;box-shadow:0 4px 0 #183f3506}.scene{background:#c3ebf7;position:relative;min-height:345px;flex:1;display:grid;place-items:center;overflow:hidden}.scenery{position:absolute;width:100%;height:100%}.map{display:grid;grid-template-columns:repeat(4,1fr);width:81%;gap:2.5%;position:relative;margin:7% 0 4%;transform:rotate(-1deg)}.tile{position:relative;aspect-ratio:1.08;display:grid;place-items:center;background:#fffdf1;border:3px solid #fff;border-radius:16%;box-shadow:0 6px #dfd9b9,0 10px 5px #16452822;color:#a0b6a1;font-weight:bold}.tile:after{content:'';position:absolute;inset:5%;border:1.5px dashed #dfdfc9;border-radius:13%}.tile svg{width:76%;z-index:1}.tile.start{background:#dcf7ef}.tile.goal{background:#e2f5ff}.tile.walk{background:#a4eedb}.tile i{font-style:normal;position:absolute;bottom:6%;right:8%;border-radius:50%;background:#147e6e;color:white;font-size:13px;width:21px;text-align:center;z-index:4}.tile .bot{position:absolute;z-index:3;width:88%;bottom:8%;filter:drop-shadow(0 5px 2px #223d4330)}.bot+strong{position:absolute;color:white;background:#087a69;z-index:5;border-radius:50%;width:27%;aspect-ratio:1;display:grid;place-items:center;font:900 clamp(14px,2vw,26px)/1 Arial;left:36.5%;top:36.5%}.board,.side{display:flex;flex-direction:column}.foot{padding:18px 22px;justify-content:space-between;flex-wrap:wrap}.foot b{color:#087e70}.side{padding:23px;gap:16px}h2{font-size:20px;margin:0}.cards{gap:10px}.cards button{flex:1;padding:12px 0;border:2px solid #c9ddfa;background:#edf5ff;color:#245ca3;box-shadow:0 3px #c9ddfa}.cards button:nth-child(2){background:#e3f8ed;color:#087954;border-color:#b0e5ce;box-shadow:0 3px #b0e5ce}.cards button:last-child{background:#f4efff;color:#754cba;border-color:#decdfc;box-shadow:0 3px #decdfc}.cards svg{display:block;margin:0 auto 4px;width:37px}.plain{border:none;padding:3px;background:none;font-size:14px;color:#536e6c}.track{display:flex;gap:6px;flex-wrap:wrap;align-content:flex-start;min-height:102px;background:#f7f9f6;border:2px dashed #d9e4db;border-radius:14px;padding:10px}.track:empty:before{content:'Tap a card above to plan your path.';margin:auto;color:#708684;font-size:15px}.track button{padding:0;width:34px;height:34px;background:#e1f4ee;border-radius:8px}.track button svg{margin:0}.track .active{background:#ffe09b;border-color:orange}.primary{background:#007f6e;color:white;border-color:#007f6e}.action{margin-top:auto}.action button{flex:1}.rail{padding:20px 24px}.levels{display:flex;gap:10px;margin-top:14px}.levels button{flex:1;padding:10px 0;font-size:18px;position:relative;background:#f6f9f6}.levels .selected{background:#007f6e;color:white}.done:after{content:'✓';position:absolute;top:-8px;right:-4px;font-size:12px;background:#ffce53;color:#173f37;border-radius:100%;width:19px}.tag{color:#986013;background:#fff1ce;border-radius:8px;padding:5px 10px;font-size:14px;font-weight:bold}dialog{color:inherit;border:0;border-radius:22px;width:min(500px,94%);padding:26px;line-height:1.8}dialog::backdrop{background:#10363780}dialog p{margin:14px 0}dialog button{margin-top:12px}#msg{font-size:15px;color:#12695e}hr{border:0;border-top:1px solid #e7ebe6;width:100%;margin:1px 0}.mini{font-size:14px}#reset{font-size:14px}footer{text-align:center;padding:20px;color:#607975;font-size:14px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.map{max-width:510px}.scene{min-height:0}.side{gap:13px}.levels{gap:6px}.rail{padding:16px}.track{min-height:65px}main{padding-top:18px}.layout{margin:18px 0;gap:15px}.foot{padding:14px}.map{margin:10% 0 8%}}
+@media(max-width:560px){nav{height:64px}.brand{font-size:17px;gap:6px}.tools{gap:5px}button{padding:9px;font-size:14px}.tools svg,#draw svg{display:none}.side{padding:16px}.foot{font-size:13px;gap:5px}.levels{display:grid;grid-template-columns:repeat(5,1fr)}#task{font-size:16px}.tile{border-width:2px}.map{width:88%}.tile i{font-size:10px;width:15px}.brand svg{width:32px}.scene{min-height:216px}}
+@media(max-width:600px){.brand span{display:none}.tools{gap:8px}.tools button{padding:8px;font-size:13px}.cards button{font-size:14px}.foot{gap:7px}.foot button{font-size:12px}}@media(max-width:360px){.brand{display:none}.tools{margin:auto}.side{padding:10px}.row{gap:5px}}</style>
+<header><nav><a href="../?lang=en" aria-label="Back to PecuLab courses" class="brand" style="text-decoration:none;color:inherit"><svg width="43" viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="14" fill="#008472"/><path d="M22 15V9" stroke="white" stroke-width="2"/><circle cx="22" cy="9" r="3" fill="#ffd05e"/><rect x="8" y="14" width="28" height="19" rx="8" fill="white"/><path d="M16 21v4m12-4v4" stroke="#15524e" stroke-width="4" stroke-linecap="round"/></svg><span>Project <b>RHO</b></span></a><div class="tools"><a style="color:inherit;font-weight:bold;font-size:14px" href="./?lang=zh">中文</a><button id="guide">Teacher guide</button><button id="real" class="primary">Try robot</button></div></nav></header>
+<main><div class="row"><div class="eyebrow" id="label"></div><button id="draw">Random mission</button></div>
+<h1 id="title"></h1><p id="task"></p>
+<div class="layout"><section class="panel board"><div class="scene">
+<svg class="scenery" viewBox="0 0 680 400" preserveAspectRatio="none">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a9e3f6"/><stop offset=".55" stop-color="#f4fcde"/></linearGradient>
+<g id="tree"><rect x="-4" y="-8" width="8" height="18" rx="3" fill="#936237"/><path d="M0-81 Q-3-83-19-46H-12L-26-23H-17L-32-3Q0 6 32-3L17-23H26L12-46H19Z" fill="#278c68"/><path d="M0-81L19-46H12L26-23H17L32-3Q19 1 0 1" fill="#19795f"/></g>
+<path id="cloud" fill="white" d="M0 0a18 15 0 0 1 21-17 26 26 0 0 1 50 4A16 12 0 0 1 91 0Z"/>
+<g id="flower"><path d="M0 0v10l-6-4" stroke="#40905e" stroke-width="3" fill="none"/><path d="M-5 0h10M0-5V5" stroke="white" stroke-width="7" stroke-linecap="round"/><circle r="3" fill="#ffae26"/></g></defs>
+<path fill="url(#sky)" d="M0 0H680V400H0Z"/><circle fill="#fff2ad" cx="554" cy="51" r="34"/><use href="#cloud" x="48" y="55"/><use href="#cloud" transform="translate(373 42) scale(.64)"/><use href="#cloud" x="570" y="73"/>
+<path fill="#8bcebc" d="M0 170L197 28Q209 20 224 34L315 112 403 64 630 193Z"/><path fill="#eefafa" d="M157 57L197 28Q209 20 224 34L261 66 231 57 213 69 192 50Z"/>
+<path fill="#79c090" d="M0 98Q130 72 360 179Q604 50 680 119V400H0Z"/><path fill="#bfe48c" d="M0 180Q317 247 680 156V400H0Z"/>
+<use href="#tree" transform="translate(59 197) scale(1.35)"/><use href="#tree" x="15" y="215"/><use href="#tree" transform="translate(647 211) scale(1.55)"/>
+<path fill="#9ad578" d="M0 281Q180 420 420 355T680 262V400H0Z"/><path fill="#67b977" d="M0 343Q96 327 167 400H0M680 328Q580 321 522 400H680"/>
+<use href="#tree" transform="translate(12 356) scale(1.37)"/><use href="#tree" x="666" y="337"/>
+<use href="#flower" x="82" y="367"/><use href="#flower" x="107" y="380"/><use href="#flower" x="623" y="360"/><use href="#flower" x="598" y="379"/><use href="#flower" x="42" y="249"/>
+</svg><div class="map" id="map"></div></div>
+<div class="foot"><span>Visited <b id="nums">—</b></span><span>Sum <b id="sum">0</b></span><button class="plain" id="reset">↺ Reset</button></div></section>
+<section class="panel side"><div class="row"><h2>Code cards</h2><button class="plain" id="hint">Hint</button></div>
+<div class="cards" id="cards"></div><hr><div class="row"><b>My code <small id="count"></small></b><div><button class="plain" id="undo">Undo</button> <button class="plain" id="clear">Clear</button></div></div><div class="track" id="track"></div><div id="msg" aria-live="polite"></div>
+<div class="row action"><button id="step">Step</button><button class="primary" id="play">Run</button></div></section></div>
+<section class="panel rail"><div class="row"><h2>Missions</h2><small id="progress"></small></div><div class="levels" id="levels"></div></section><footer><a style="color:inherit" href="../?lang=en">← Back to PecuLab courses</a> ｜ Project RHO · Robot × Math × Logic ｜ GIGO screen-free robotics</footer>
+</main><dialog id="modal"></dialog><script>
+const paths=['FRFLFFLF','RFRRFRFFF','RFLFFFLF','RFLFLFRFF','RFRRFRFFRFLFLF','FRFLFFLF','RFLFFFLF','FRFRFRRFFFLF','RFLFFFLLFRFRF','FRFRFLLFFRRFRFRFF'],targets=[0,0,0,3,4,5,6,8,9,10]
+function simulate(code){
+ let pos=0,d=0,ns=[],walk=[],error=false
+ for(let c of code){
+ if(c==='F'){
+ let x=pos%4+[1,0,-1,0][d],y=Math.floor(pos/4)+[0,1,0,-1][d]
+ if(x<0||x>3||y<0||y>1){error=true;break}
+ pos=y*4+x;walk.push(pos);if(pos>=4&&pos<=6)ns.push(pos-3)
+ }else d=(d+(c==='L'?3:1))%4
+ }
+ return {pos,d,ns,walk,error,total:ns.reduce((a,b)=>a+b,0)}
+}
+function pass(i,s){return !s.error&&s.pos===3&&(i===0?s.ns.includes(2)&&s.ns.includes(3)&&!s.ns.includes(1):i===1?s.ns.length>0&&s.ns.every(n=>n===1):i===2?s.ns.join('')==='123':s.total===targets[i])}
+const $=id=>document.getElementById(id),icon=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>',icons={L:'M18 20v-7q0-6-6-6H4m5-5L4 7l5 5',F:'M12 21V3M4 11l8-8 8 8',R:'M6 20v-7q0-6 6-6h8m-5-5 5 5-5 5'},names={L:'Left',F:'Forward',R:'Right'}
+const bot=`<svg class="bot" viewBox="0 0 120 120"><g stroke="#173e43" stroke-width="4" stroke-linejoin="round">
+<rect x="25" y="82" width="24" height="30" rx="9" fill="#285256"/><rect x="71" y="82" width="24" height="30" rx="9" fill="#285256"/>
+<rect x="34" y="64" width="52" height="39" rx="12" fill="#f9a536"/><path fill="#ff9237" d="M15 44L12 8Q12 3 18 6L47 23H73L102 6Q108 3 108 8L105 44Z"/>
+<rect x="10" y="23" width="100" height="57" rx="22" fill="#ffae3e"/><rect x="19" y="34" width="82" height="38" rx="17" fill="#183e47"/>
+<path d="M36 48v8M84 48v8" stroke="#8effeb" stroke-width="7" stroke-linecap="round"/><path d="M54 57q6 7 12 0" stroke="white" fill="none" stroke-width="3"/><rect x="46" y="84" width="28" height="10" rx="5" fill="#fff8df"/></g></svg>`
+function art(j){
+ if(j===3)return '<svg viewBox="0 0 100 100"><path d="M50 10L62 36 91 40 70 60 75 89 50 75 25 89 30 60 9 40 38 36Z" fill="#2089ef" stroke="#096bc8" stroke-width="6" stroke-linejoin="round"/><path d="M50 18L50 51 20 44 41 41Z" fill="#80caff"/></svg>'
+ if(j>=4&&j<=6)return '<svg viewBox="0 0 100 100"><rect x="10" y="15" width="80" height="79" rx="18" fill="'+(j===4?'#dfa31d':'#da5d23')+'"/><rect x="10" y="7" width="80" height="79" rx="18" fill="'+(j===4?'#ffdb45':'#ff893c')+'"/><rect x="16" y="13" width="68" height="67" rx="14" stroke="white" stroke-opacity=".42" stroke-width="3" fill="none"/><text x="50" y="68" text-anchor="middle" font-family="Arial" font-size="60" font-weight="900" fill="'+(j===4?'#795312':'white')+'">'+(j-3)+'</text></svg>'
+ return j===0?'Start →':'•'
+}
+let i=0,k=0,timer=null,programs=paths.map(()=>''),done=new Set(),physical=new Set(),hints=false
+function read(){return simulate(programs[i].slice(0,k))}
+function stop(){clearInterval(timer);timer=null}
+function reset(){stop();k=0;render()}
+function edit(code){programs[i]=code;reset()}
+function choose(n){
+ i=n;hints=false
+ $('label').textContent='Mission '+String(i+1).padStart(2,'0')+' / 10 ･ '+(i<2?'Color Explorer':i===2?'Number Navigator':'Number Detective')
+ $('title').textContent=['Find the orange numbers','Find the yellow number','Go from small to big'][i]||'Make '+targets[i]
+ $('task').textContent=(['Visit both orange tiles and skip yellow','Visit yellow and skip both orange tiles','Visit 1, 2 and 3 in order'][i]||'Visit numbers that add up to '+targets[i])+'. Finish on the blue star.'
+ reset()
+}
+function render(){
+ let code=programs[i],s=read(),end=k===code.length&&k>0,ok=end&&pass(i,s)
+ if(ok)done.add(i)
+ $('map').innerHTML=Array.from({length:8},(_,j)=>{
+ let visits=s.walk.filter(x=>x===j).length
+ return '<div class="tile '+(j===0?'start':j===3?'goal':'')+(visits?' walk':'')+'">'+(s.pos===j?bot+'<strong style="transform:translate('+[146,0,-146,0][s.d]+'%,'+[0,146,0,-146][s.d]+'%)">'+['→','↓','←','↑'][s.d]+'</strong>':art(j))+(visits&&j>3&&j<7?'<i>'+ (j-3)+'</i>':'')+'</div>'
+ }).join('')
+ $('nums').textContent=s.ns.join(' + ')||'—';$('sum').textContent=s.total
+ $('count').textContent=code.length+(code.length===1?' card':' cards')
+ $('track').innerHTML=[...code].map((c,j)=>'<button title="Remove card '+(j+1)+' '+names[c]+'" class="'+(j===k-1?'active':'')+'" onclick="edit(programs[i].slice(0,'+j+')+programs[i].slice('+(j+1)+'))">'+icon(icons[c])+'</button>').join('')
+ $('msg').textContent=s.error?'Card '+k+' goes off the map. Should you turn first?':ok?'You did it! Lay out the cards and select “Try robot”.':end?s.pos!==3?'Keep going! Your robot faces '+['right','down','left','up'][s.d]+'. What comes next?':'You reached the star! Do the numbers match your mission?':k?'Card '+k+' · '+names[code[k-1]]+', facing '+['right','down','left','up'][s.d]+'.':hints?(['Move one tile right, then turn toward orange.','How many turns make a U-turn on yellow?','Face 1 below you first, then turn toward 2.'][i]||'Try visiting '+simulate(paths[i]).ns.join(', ')+'. Turning in place does not count again.'):code?'Tap a card in your code to remove it.':'Trace the path with your finger first.'
+ $('play').innerHTML=timer?'Ⅱ Pause':icon('M6 4v16l13-8Z')+(end||s.error?'Replay':'Run')
+ for(let id of ['play','step','undo','clear'])$(id).disabled=!code.length
+ $('step').disabled=!!timer||!code.length
+ $('levels').innerHTML=paths.map((_,j)=>'<button class="'+(j===i?'selected ':'')+(done.has(j)||physical.has(j)?'done':'')+'" onclick="choose('+j+')">'+(j+1)+'</button>').join('')
+ $('progress').textContent='Sim '+done.size+' / 10 Robot '+physical.size+' / 10'
+}
+function tick(){if(k>=programs[i].length||read().error)k=0;k++;if(k===programs[i].length||read().error)stop();render()}
+$('cards').innerHTML=Object.keys(names).map(c=>'<button onclick="edit(programs[i]+\''+c+'\')">'+icon(icons[c])+names[c]+'</button>').join('')
+$('play').onclick=()=>{if(timer){stop();render()}else{timer=setInterval(tick,650);tick()}}
+$('step').onclick=tick;$('reset').onclick=reset;$('undo').onclick=()=>edit(programs[i].slice(0,-1));$('clear').onclick=()=>edit('')
+$('draw').prepend();$('draw').innerHTML=icon('M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3')+'Random mission'
+$('draw').onclick=()=>{let pool=paths.map((_,j)=>j).filter(j=>j!==i&&!physical.has(j));choose(pool.length?pool[Math.floor(Math.random()*pool.length)]:(i+1)%10)}
+$('hint').onclick=()=>{hints=!hints;reset()}
+function dialog(html){stop();render();$('modal').innerHTML=html+' <button onclick="this.parentNode.close()">Close</button>';$('modal').showModal()}
+$('guide').innerHTML=icon('M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5Q18 3 12 6v14')+'Teacher guide'
+$('guide').onclick=()=>dialog(`<h2>A 50-minute robot adventure</h2>
+<p><b>Set up.</b> Give each group a GIGO robot, map tiles and code cards. Check this layout against your kit. The top row runs from Start facing right to two empty tiles and a blue star. Below are yellow 1, orange 2, orange 3 and an empty tile.</p>
+<p><b>Explore · 10 min.</b> Build an animal friend. Demonstrate Forward and Turn Right. Face the same way as the robot. Does turning take you to a new square?</p>
+<p><b>Draw · 10 min.</b> Pick a mission, sketch the map, trace a path and draw arrows. Predict which numbers you will visit.</p>
+<p><b>Plan · 10 min.</b> Lay out physical cards and enter them here. Move forward one tile or turn 90° in place. Count a number every time you enter its tile.</p>
+<p><b>Test · 15 min.</b> Select “Try robot”. Have one child operate the robot, one read the cards and one compare paths. Switch roles.</p>
+<p><b>Share · 5 min.</b> Which card changed the result? Could you use fewer cards? Reloading clears progress.</p>
+<details><summary>Sample solution for teachers</summary><p>Visit ${simulate(paths[i]).ns.join(', ')} using ${paths[i].length} movement cards. ↑ means forward in the current direction.</p>${[...paths[i]].map(c=>({F:'↑',R:'↱',L:'↰'})[c]).join(' ')}<br><button onclick="edit(paths[i]);$('modal').close()">Replace program with this solution</button></details>`)
+$('real').onclick=()=>dialog(`<h2>Try robot · Mission ${i+1}</h2><p>${$('task').textContent}</p><p>① Start at the top left facing right. Predict which numbers you will visit.</p><p>② In GIGO Math Challenge mode, choose ${i<2?'Color Matching':i===2?'Increasing Order':'Make '+targets[i]}. Follow the kit instructions to scan the task and code cards.</p><b>Start → ${[...programs[i]].map(c=>names[c]).join(' → ')||'your movement cards'} → End</b><p>③ Run the robot. Check the numbers and its response on the blue star. Confirm the result yourself. The robot is offline.</p><button class="primary" onclick="physical.add(i);$('modal').close();choose((i+1)%10)">Success! Next mission</button> <button onclick="$('modal').close();reset();$('msg').textContent='Select Step to find the first difference between the robot and the simulation.'">Debug</button>`)
+choose(0)
+</script></html>
